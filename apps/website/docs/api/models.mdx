@@ -157,9 +157,9 @@ Partial channel icon overrides keyed by channel type, with optional rules and lo
 
 <CodeBlock language="ts">{"import type { ActionRowView } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Exactly one branch: buttons array or one select. Supplying both is forbidden by the union.
+Exactly one branch: a buttons array, which may include overflow menus, or one select. Supplying both is forbidden by the union.
 
-<CodeBlock language="ts">{"type ActionRowView = {\n  id: string;\n  kind: \"action-row\";\n} & ({\n  buttons: readonly MessageButtonView[];\n  select?: never;\n} | {\n  select: SelectMenuView;\n  buttons?: never;\n});"}</CodeBlock>
+<CodeBlock language="ts">{"type ActionRowView = {\n  id: string;\n  kind: \"action-row\";\n} & ({\n  buttons: readonly (MessageButtonView | OverflowMenuView)[];\n  select?: never;\n} | {\n  select: SelectMenuView;\n  buttons?: never;\n});"}</CodeBlock>
 
 #### Variant 1
 
@@ -167,7 +167,7 @@ Exactly one branch: buttons array or one select. Supplying both is forbidden by 
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
-| `buttons` | Yes | `readonly MessageButtonView[]` | — | Ordered message buttons; mutually exclusive with select in ActionRowView. |
+| `buttons` | Yes | `readonly (OverflowMenuView \| MessageButtonView)[]` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
 | `select` | Forbidden | `never` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
 
 #### Variant 2
@@ -177,13 +177,13 @@ Exactly one branch: buttons array or one select. Supplying both is forbidden by 
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
 | `select` | Yes | `SelectMenuView` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
-| `buttons` | Forbidden | `never` | — | Ordered message buttons; mutually exclusive with select in ActionRowView. |
+| `buttons` | Forbidden | `never` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
 
 ### Valid examples
 
 <CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ActionRowView = { id: \"actions\", kind: \"action-row\", buttons: [{ id: \"approve\", kind: \"button\", label: \"Approve\" }] };\nconst example2: API.ActionRowView = { id: \"choices\", kind: \"action-row\", select: { id: \"topics\", kind: \"string-select\", options: [{ value: \"news\", label: \"News\" }] } };"}</CodeBlock>
 
-Related types: [MessageButtonView](/docs/api/models#messagebuttonview), [SelectMenuView](/docs/api/models#selectmenuview).
+Related types: [MessageButtonView](/docs/api/models#messagebuttonview), [OverflowMenuView](/docs/api/models#overflowmenuview), [SelectMenuView](/docs/api/models#selectmenuview).
 
 [Usage guide and runnable example](/docs/guides/components-v2)
 
@@ -255,7 +255,7 @@ Resolved channel identity/type plus entityType=channel. No string-option or user
 | `channelType` | Yes | `ChannelType` | — | Discord numeric type or custom string/number used for icons and filtering. ChannelList and ChannelHeader default to 0. |
 | `locked` | No | `boolean` | — | Supplied lock indicator. |
 | `rules` | No | `boolean` | — | Supplied rules-channel indicator. |
-| `description` | Forbidden | `never` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Forbidden | `never` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | Forbidden | `never` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | Forbidden | `never` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `avatarUrl` | Forbidden | `never` | — | Optional image URL checked by the shared media policy. |
@@ -273,6 +273,131 @@ Resolved channel identity/type plus entityType=channel. No string-option or user
 Related types: [ChannelEntityView](/docs/api/models#channelentityview).
 
 [Usage guide and runnable example](/docs/guides/interactions)
+
+## CollapsibleChild
+
+<CodeBlock language="ts">{"import type { CollapsibleChild } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Nodes accepted inside a collapsible section. Containers and nested collapsibles are deliberately excluded.
+
+<CodeBlock language="ts">{"type CollapsibleChild = TextDisplayView | SectionView | GalleryView | SeparatorView | ActionRowView | FileView;"}</CodeBlock>
+
+#### Variant 1
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"text-display"` | — | Discriminator selecting this model variant. |
+| `content` | Yes | `string` | — | Plain string or Markdown source as specified by the owning renderer. |
+
+#### Variant 2
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"section"` | — | Discriminator selecting this model variant. |
+| `components` | Yes | `readonly TextDisplayView[]` | — | Ordered component nodes; the owning union determines which variants are allowed. |
+| `accessory` | Yes | `OverflowMenuView \| MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail, message button or overflow menu in the display model. |
+
+#### Variant 3
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"media-gallery"` | — | Discriminator selecting this model variant. |
+| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
+
+#### Variant 4
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"separator"` | — | Discriminator selecting this model variant. |
+| `divider` | No | `boolean` | — | Whether a visible, semantic dividing line is rendered. |
+| `spacing` | No | `"small" \| "large"` | — | Small or large spacing around a separator. |
+
+#### Variant 5
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
+| `buttons` | Yes | `readonly (OverflowMenuView \| MessageButtonView)[]` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
+| `select` | Forbidden | `never` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
+
+#### Variant 6
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
+| `select` | Yes | `SelectMenuView` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
+| `buttons` | Forbidden | `never` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
+
+#### Variant 7
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"file"` | — | Discriminator selecting this model variant. |
+| `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
+| `url` | Yes | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
+| `size` | No | `string` | — | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
+| `spoiler` | No | `boolean` | — | Locally conceals content; not authorization. Media/file/container content defers mounting until reveal. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.CollapsibleChild = { id: \"text\", kind: \"text-display\", content: \"Hello\" };"}</CodeBlock>
+
+Related types: [TextDisplayView](/docs/api/models#textdisplayview), [SectionView](/docs/api/models#sectionview), [GalleryView](/docs/api/models#galleryview), [SeparatorView](/docs/api/models#separatorview), [ActionRowView](/docs/api/models#actionrowview), [FileView](/docs/api/models#fileview).
+
+[Usage guide and runnable example](/docs/guides/components-v2)
+
+## CollapsibleItemView
+
+<CodeBlock language="ts">{"import type { CollapsibleItemView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+One section with a truncated label, optional description, initial expanded state and nested components.
+
+<CodeBlock language="ts">{"type CollapsibleItemView = {\n  id: string;\n  label: string;\n  description?: string;\n  expanded?: boolean;\n  components: readonly CollapsibleChild[];\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
+| `expanded` | No | `boolean` | — | Initial open state; later toggles are local. |
+| `components` | Yes | `readonly CollapsibleChild[]` | — | Ordered component nodes; the owning union determines which variants are allowed. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.CollapsibleItemView = { id: \"gear\", label: \"Gear\", description: \"What to bring\", expanded: true, components: [{ id: \"text\", kind: \"text-display\", content: \"Boots and water\" }] };"}</CodeBlock>
+
+Related types: [CollapsibleChild](/docs/api/models#collapsiblechild).
+
+[Usage guide and runnable example](/docs/guides/components-v2)
+
+## CollapsibleView
+
+<CodeBlock language="ts">{"import type { CollapsibleView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Independently toggled sections, at the top level or inside a container. Toggling is local and reports nothing.
+
+<CodeBlock language="ts">{"type CollapsibleView = {\n  id: string;\n  kind: \"collapsible\";\n  items: readonly CollapsibleItemView[];\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"collapsible"` | — | Discriminator selecting this model variant. |
+| `items` | Yes | `readonly CollapsibleItemView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.CollapsibleView = { id: \"details\", kind: \"collapsible\", items: [{ id: \"gear\", label: \"Gear\", components: [{ id: \"text\", kind: \"text-display\", content: \"Boots and water\" }] }] };"}</CodeBlock>
+
+Related types: [CollapsibleItemView](/docs/api/models#collapsibleitemview).
+
+[Usage guide and runnable example](/docs/guides/components-v2)
 
 ## ComponentsV2Body
 
@@ -301,7 +426,7 @@ Related types: [MessageComponent](/docs/api/models#messagecomponent).
 
 Union of supported non-container nodes. Nested containers are deliberately excluded.
 
-<CodeBlock language="ts">{"type ContainerChild = TextDisplayView | SectionView | GalleryView | SeparatorView | ActionRowView | FileView;"}</CodeBlock>
+<CodeBlock language="ts">{"type ContainerChild = CollapsibleChild | CollapsibleView;"}</CodeBlock>
 
 #### Variant 1
 
@@ -318,7 +443,7 @@ Union of supported non-container nodes. Nested containers are deliberately exclu
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"section"` | — | Discriminator selecting this model variant. |
 | `components` | Yes | `readonly TextDisplayView[]` | — | Ordered component nodes; the owning union determines which variants are allowed. |
-| `accessory` | Yes | `MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail/message button in the display model. |
+| `accessory` | Yes | `OverflowMenuView \| MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail, message button or overflow menu in the display model. |
 
 #### Variant 3
 
@@ -326,7 +451,7 @@ Union of supported non-container nodes. Nested containers are deliberately exclu
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"media-gallery"` | — | Discriminator selecting this model variant. |
-| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered gallery image and video models with stable IDs. |
+| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
 
 #### Variant 4
 
@@ -343,7 +468,7 @@ Union of supported non-container nodes. Nested containers are deliberately exclu
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
-| `buttons` | Yes | `readonly MessageButtonView[]` | — | Ordered message buttons; mutually exclusive with select in ActionRowView. |
+| `buttons` | Yes | `readonly (OverflowMenuView \| MessageButtonView)[]` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
 | `select` | Forbidden | `never` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
 
 #### Variant 6
@@ -353,7 +478,7 @@ Union of supported non-container nodes. Nested containers are deliberately exclu
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
 | `select` | Yes | `SelectMenuView` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
-| `buttons` | Forbidden | `never` | — | Ordered message buttons; mutually exclusive with select in ActionRowView. |
+| `buttons` | Forbidden | `never` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
 
 #### Variant 7
 
@@ -363,14 +488,22 @@ Union of supported non-container nodes. Nested containers are deliberately exclu
 | `kind` | Yes | `"file"` | — | Discriminator selecting this model variant. |
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
 | `url` | Yes | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
-| `size` | No | `string` | — | Already formatted file-size label, not a byte count. |
+| `size` | No | `string` | — | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
 | `spoiler` | No | `boolean` | — | Locally conceals content; not authorization. Media/file/container content defers mounting until reveal. |
+
+#### Variant 8
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"collapsible"` | — | Discriminator selecting this model variant. |
+| `items` | Yes | `readonly CollapsibleItemView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
 
 ### Valid example
 
 <CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ContainerChild = { id: \"text\", kind: \"text-display\", content: \"Hello\" };"}</CodeBlock>
 
-Related types: [TextDisplayView](/docs/api/models#textdisplayview), [SectionView](/docs/api/models#sectionview), [GalleryView](/docs/api/models#galleryview), [SeparatorView](/docs/api/models#separatorview), [ActionRowView](/docs/api/models#actionrowview), [FileView](/docs/api/models#fileview).
+Related types: [CollapsibleChild](/docs/api/models#collapsiblechild), [CollapsibleView](/docs/api/models#collapsibleview).
 
 [Usage guide and runnable example](/docs/guides/components-v2)
 
@@ -412,7 +545,7 @@ Resolved file metadata, with already-formatted size. HTTP(S) links only; spoofed
 | `kind` | Yes | `"file"` | — | Discriminator selecting this model variant. |
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
 | `url` | Yes | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
-| `size` | No | `string` | — | Already formatted file-size label, not a byte count. |
+| `size` | No | `string` | — | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
 | `spoiler` | No | `boolean` | — | Locally conceals content; not authorization. Media/file/container content defers mounting until reveal. |
 
 ### Valid example
@@ -433,7 +566,7 @@ Ordered image or video items in a V2 tree; each follows the corresponding media 
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"media-gallery"` | — | Discriminator selecting this model variant. |
-| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered gallery image and video models with stable IDs. |
+| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
 
 ### Valid example
 
@@ -495,6 +628,44 @@ Combines resolved users and roles with corresponding defaults; channel entities 
 Related types: [UserSelectOptionView](/docs/api/models#userselectoptionview), [RoleSelectOptionView](/docs/api/models#roleselectoptionview), [SelectDefaultValue](/docs/api/models#selectdefaultvalue).
 
 [Usage guide and runnable example](/docs/guides/interactions)
+
+## MenuActionItemView
+
+<CodeBlock language="ts">{"import type { MenuActionItemView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+One menu action. Default and danger actions report their ID; link actions require a url and navigate instead. Disabled actions stay visible but inert.
+
+<CodeBlock language="ts">{"type MenuActionItemBase = {\n  id: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n  emoji?: {\n    name: string;\n    image?: string;\n  };\n};\n\ntype MenuActionItemView = MenuActionItemBase & ({\n  style?: \"default\" | \"danger\";\n  url?: never;\n} | {\n  style: \"link\";\n  url: string;\n});"}</CodeBlock>
+
+#### Variant 1
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `emoji` | No | `{ name: string; image?: string; }` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
+| `style` | No | `"danger" \| "default"` | — | Button visual variant; premium is appearance, not a billing integration. |
+| `url` | Forbidden | `never` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
+
+#### Variant 2
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
+| `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
+| `emoji` | No | `{ name: string; image?: string; }` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
+| `style` | Yes | `"link"` | — | Button visual variant; premium is appearance, not a billing integration. |
+| `url` | Yes | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
+
+### Valid examples
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.MenuActionItemView = { id: \"edit\", label: \"Edit\", description: \"Change the route\" };\nconst example2: API.MenuActionItemView = { id: \"delete\", label: \"Delete\", style: \"danger\" };\nconst example3: API.MenuActionItemView = { id: \"docs\", label: \"Open docs\", style: \"link\", url: \"https://example.com/docs\" };"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/components-v2)
 
 ## MessageButtonView
 
@@ -570,7 +741,7 @@ Top-level V2 component union, including a container or supported non-container n
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"section"` | — | Discriminator selecting this model variant. |
 | `components` | Yes | `readonly TextDisplayView[]` | — | Ordered component nodes; the owning union determines which variants are allowed. |
-| `accessory` | Yes | `MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail/message button in the display model. |
+| `accessory` | Yes | `OverflowMenuView \| MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail, message button or overflow menu in the display model. |
 
 #### Variant 3
 
@@ -578,7 +749,7 @@ Top-level V2 component union, including a container or supported non-container n
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"media-gallery"` | — | Discriminator selecting this model variant. |
-| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered gallery image and video models with stable IDs. |
+| `items` | Yes | `readonly MessageMediaView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
 
 #### Variant 4
 
@@ -595,7 +766,7 @@ Top-level V2 component union, including a container or supported non-container n
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
-| `buttons` | Yes | `readonly MessageButtonView[]` | — | Ordered message buttons; mutually exclusive with select in ActionRowView. |
+| `buttons` | Yes | `readonly (OverflowMenuView \| MessageButtonView)[]` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
 | `select` | Forbidden | `never` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
 
 #### Variant 6
@@ -605,7 +776,7 @@ Top-level V2 component union, including a container or supported non-container n
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"action-row"` | — | Discriminator selecting this model variant. |
 | `select` | Yes | `SelectMenuView` | — | One select menu; mutually exclusive with buttons in ActionRowView. |
-| `buttons` | Forbidden | `never` | — | Ordered message buttons; mutually exclusive with select in ActionRowView. |
+| `buttons` | Forbidden | `never` | — | Ordered message buttons and overflow menus; mutually exclusive with select in ActionRowView. |
 
 #### Variant 7
 
@@ -615,10 +786,18 @@ Top-level V2 component union, including a container or supported non-container n
 | `kind` | Yes | `"file"` | — | Discriminator selecting this model variant. |
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
 | `url` | Yes | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
-| `size` | No | `string` | — | Already formatted file-size label, not a byte count. |
+| `size` | No | `string` | — | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
 | `spoiler` | No | `boolean` | — | Locally conceals content; not authorization. Media/file/container content defers mounting until reveal. |
 
 #### Variant 8
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"collapsible"` | — | Discriminator selecting this model variant. |
+| `items` | Yes | `readonly CollapsibleItemView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
+
+#### Variant 9
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
@@ -633,6 +812,51 @@ Top-level V2 component union, including a container or supported non-container n
 <CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.MessageComponent = { id: \"text\", kind: \"text-display\", content: \"Hello\" };\nconst example2: API.MessageComponent = { id: \"card\", kind: \"container\", components: [{ id: \"text\", kind: \"text-display\", content: \"Hello\" }] };"}</CodeBlock>
 
 Related types: [ContainerChild](/docs/api/models#containerchild), [ContainerView](/docs/api/models#containerview).
+
+[Usage guide and runnable example](/docs/guides/components-v2)
+
+## OverflowMenuGroupView
+
+<CodeBlock language="ts">{"import type { OverflowMenuGroupView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Actions grouped under an optional visible label. Discord accepts at most eight actions per menu; the display model does not enforce it.
+
+<CodeBlock language="ts">{"type OverflowMenuGroupView = {\n  id: string;\n  label?: string;\n  items: readonly MenuActionItemView[];\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `label` | No | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `items` | Yes | `readonly MenuActionItemView[]` | — | Ordered models with stable IDs: gallery media, menu actions or collapsible sections, as indicated by the type. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.OverflowMenuGroupView = { id: \"manage\", label: \"Manage\", items: [{ id: \"edit\", label: \"Edit\" }] };"}</CodeBlock>
+
+Related types: [MenuActionItemView](/docs/api/models#menuactionitemview).
+
+[Usage guide and runnable example](/docs/guides/components-v2)
+
+## OverflowMenuView
+
+<CodeBlock language="ts">{"import type { OverflowMenuView } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Compact menu accepted in an action row beside buttons, or as a section accessory. ariaLabel overrides labels.overflowMenu.
+
+<CodeBlock language="ts">{"type OverflowMenuView = {\n  id: string;\n  kind: \"overflow-menu\";\n  ariaLabel?: string;\n  groups: readonly OverflowMenuGroupView[];\n};"}</CodeBlock>
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `id` | Yes | `string` | — | Stable string identity within this model's scope. |
+| `kind` | Yes | `"overflow-menu"` | — | Discriminator selecting this model variant. |
+| `ariaLabel` | No | `string` | — | Accessible name override. Emoji-only model buttons fall back to the emoji name; supply this for custom primitive React slots. |
+| `groups` | Yes | `readonly OverflowMenuGroupView[]` | — | Ordered menu groups, separated by a divider. |
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.OverflowMenuView = { id: \"more\", kind: \"overflow-menu\", groups: [{ id: \"manage\", items: [{ id: \"edit\", label: \"Edit\" }] }] };"}</CodeBlock>
+
+Related types: [OverflowMenuGroupView](/docs/api/models#overflowmenugroupview).
 
 [Usage guide and runnable example](/docs/guides/components-v2)
 
@@ -701,7 +925,7 @@ Resolved role identity plus entityType=role, with optional color. No string-opti
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
 | `color` | No | `string` | — | Six-digit hex display color; invalid values fall back to component styling. |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
-| `description` | Forbidden | `never` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Forbidden | `never` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | Forbidden | `never` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | Forbidden | `never` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `avatarUrl` | Forbidden | `never` | — | Optional image URL checked by the shared media policy. |
@@ -726,22 +950,22 @@ Related types: [RoleView](/docs/api/models#roleview).
 
 <CodeBlock language="ts">{"import type { SectionView } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Only text-display children plus a required thumbnail or message-button accessory. Other layout nodes cannot be inserted in its components list.
+Only text-display children plus a required thumbnail, message-button or overflow-menu accessory. Other layout nodes cannot be inserted in its components list.
 
-<CodeBlock language="ts">{"type SectionView = {\n  id: string;\n  kind: \"section\";\n  components: readonly TextDisplayView[];\n  accessory: ThumbnailView | MessageButtonView;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"type SectionView = {\n  id: string;\n  kind: \"section\";\n  components: readonly TextDisplayView[];\n  accessory: ThumbnailView | MessageButtonView | OverflowMenuView;\n};"}</CodeBlock>
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"section"` | — | Discriminator selecting this model variant. |
 | `components` | Yes | `readonly TextDisplayView[]` | — | Ordered component nodes; the owning union determines which variants are allowed. |
-| `accessory` | Yes | `MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail/message button in the display model. |
+| `accessory` | Yes | `OverflowMenuView \| MessageButtonView \| ThumbnailView` | — | Required section accessory: React node in props; thumbnail, message button or overflow menu in the display model. |
 
 ### Valid example
 
 <CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.SectionView = { id: \"section\", kind: \"section\", components: [{ id: \"text\", kind: \"text-display\", content: \"Ready\" }], accessory: { id: \"approve\", kind: \"button\", label: \"Approve\" } };"}</CodeBlock>
 
-Related types: [TextDisplayView](/docs/api/models#textdisplayview), [ThumbnailView](/docs/api/models#thumbnailview), [MessageButtonView](/docs/api/models#messagebuttonview).
+Related types: [TextDisplayView](/docs/api/models#textdisplayview), [ThumbnailView](/docs/api/models#thumbnailview), [MessageButtonView](/docs/api/models#messagebuttonview), [OverflowMenuView](/docs/api/models#overflowmenuview).
 
 [Usage guide and runnable example](/docs/guides/components-v2)
 
@@ -890,7 +1114,7 @@ Union of fixed string options and resolved user/role/channel options. A specific
 | `channelType` | Yes | `ChannelType` | — | Discord numeric type or custom string/number used for icons and filtering. ChannelList and ChannelHeader default to 0. |
 | `locked` | No | `boolean` | — | Supplied lock indicator. |
 | `rules` | No | `boolean` | — | Supplied rules-channel indicator. |
-| `description` | Forbidden | `never` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Forbidden | `never` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | Forbidden | `never` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | Forbidden | `never` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `avatarUrl` | Forbidden | `never` | — | Optional image URL checked by the shared media policy. |
@@ -912,7 +1136,7 @@ Union of fixed string options and resolved user/role/channel options. A specific
 | `verified` | No | `boolean` | — | Shows supplied verification metadata; no verification lookup is performed. |
 | `username` | No | `string` | — | Optional user search/display metadata. |
 | `status` | No | `"online" \| "idle" \| "dnd" \| "offline"` | — | Supplied user presence indicator, not live presence. |
-| `description` | Forbidden | `never` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Forbidden | `never` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | Forbidden | `never` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | Forbidden | `never` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `channelType` | Forbidden | `never` | — | Discord numeric type or custom string/number used for icons and filtering. ChannelList and ChannelHeader default to 0. |
@@ -928,7 +1152,7 @@ Union of fixed string options and resolved user/role/channel options. A specific
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
 | `color` | No | `string` | — | Six-digit hex display color; invalid values fall back to component styling. |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
-| `description` | Forbidden | `never` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Forbidden | `never` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | Forbidden | `never` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | Forbidden | `never` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `avatarUrl` | Forbidden | `never` | — | Optional image URL checked by the shared media policy. |
@@ -955,7 +1179,7 @@ Union of fixed string options and resolved user/role/channel options. A specific
 | `channelType` | Forbidden | `never` | — | Discord numeric type or custom string/number used for icons and filtering. ChannelList and ChannelHeader default to 0. |
 | `locked` | Forbidden | `never` | — | Supplied lock indicator. |
 | `rules` | Forbidden | `never` | — | Supplied rules-channel indicator. |
-| `description` | No | `string` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | No | `{ name: string; image?: string; }` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | No | `boolean` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `entityType` | Forbidden | `never` | — | Resolved entity discriminator; must match the menu family. |
@@ -1039,7 +1263,7 @@ Fixed value/label with optional description, emoji and initial default flag. Ent
 | `channelType` | Forbidden | `never` | — | Discord numeric type or custom string/number used for icons and filtering. ChannelList and ChannelHeader default to 0. |
 | `locked` | Forbidden | `never` | — | Supplied lock indicator. |
 | `rules` | Forbidden | `never` | — | Supplied rules-channel indicator. |
-| `description` | No | `string` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | No | `{ name: string; image?: string; }` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | No | `boolean` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `entityType` | Forbidden | `never` | — | Resolved entity discriminator; must match the menu family. |
@@ -1071,25 +1295,42 @@ Markdown text block in a Components V2 tree.
 
 [Usage guide and runnable example](/docs/guides/components-v2)
 
+## ThumbnailSize
+
+<CodeBlock language="ts">{"import type { ThumbnailSize } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+large-responsive (default) and medium-responsive shrink in narrow messages; large, medium and small stay at 85, 60 and 40 pixels.
+
+<CodeBlock language="ts">{"type ThumbnailSize = \"large-responsive\" | \"large\" | \"medium-responsive\" | \"medium\" | \"small\";"}</CodeBlock>
+
+The declaration lists the permitted alternatives; no additional object fields apply.
+
+### Valid example
+
+<CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ThumbnailSize = \"medium\";"}</CodeBlock>
+
+[Usage guide and runnable example](/docs/guides/components-v2)
+
 ## ThumbnailView
 
 <CodeBlock language="ts">{"import type { ThumbnailView } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Media model used as a section thumbnail accessory. Uses the same image URL/spoiler/failure policy.
+Media model used as a section thumbnail accessory, with an optional display size. Uses the same image URL/spoiler/failure policy.
 
-<CodeBlock language="ts">{"type ThumbnailView = {\n  id: string;\n  kind: \"thumbnail\";\n  media: MediaView;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"type ThumbnailView = {\n  id: string;\n  kind: \"thumbnail\";\n  media: MediaView;\n  size?: ThumbnailSize;\n};"}</CodeBlock>
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"thumbnail"` | — | Discriminator selecting this model variant. |
 | `media` | Yes | `MediaView` | — | Image or video model(s), as indicated by the type. Follow the shared media policy. |
+| `size` | No | `ThumbnailSize` | — | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
 
 ### Valid example
 
 <CodeBlock language="ts">{"import type * as API from \"@arcscord/discord-ui\";\n\nconst author: API.MessageAuthor = { id: \"sam\", displayName: \"Sam\" };\nconst timestamp = \"2026-11-01T10:24:00Z\";\nconst message: API.MessageView = { id: \"message\", author, timestamp, body: { kind: \"text\", content: \"Hello\" } };\n\nconst example1: API.ThumbnailView = { id: \"thumbnail\", kind: \"thumbnail\", media: { id: \"image\", url: \"/examples/landscape.svg\", alt: \"Landscape\" } };"}</CodeBlock>
 
-Related types: [MediaView](/docs/api/models#mediaview).
+Related types: [MediaView](/docs/api/models#mediaview), [ThumbnailSize](/docs/api/models#thumbnailsize).
 
 [Usage guide and runnable example](/docs/guides/media)
 
@@ -1139,7 +1380,7 @@ Resolved user identity plus entityType=user. No string-option description/defaul
 | `verified` | No | `boolean` | — | Shows supplied verification metadata; no verification lookup is performed. |
 | `username` | No | `string` | — | Optional user search/display metadata. |
 | `status` | No | `"online" \| "idle" \| "dnd" \| "offline"` | — | Supplied user presence indicator, not live presence. |
-| `description` | Forbidden | `never` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Forbidden | `never` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `emoji` | Forbidden | `never` | — | Resolved emoji name/image metadata (or a React slot in primitive button props). |
 | `default` | Forbidden | `never` | — | Initial local selection for a string option; later changes do not replace user state. |
 | `channelType` | Forbidden | `never` | — | Discord numeric type or custom string/number used for icons and filtering. ChannelList and ChannelHeader default to 0. |
@@ -1170,7 +1411,7 @@ Audio-file or voice-note display data. Set voice=true for vocal presentation and
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `url` | Yes | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
-| `size` | No | `string` | — | Already formatted file-size label, not a byte count. |
+| `size` | No | `string` | — | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
 | `spoiler` | No | `boolean` | — | Locally conceals content; not authorization. Media/file/container content defers mounting until reveal. |
 | `durationSeconds` | No | `number` | — | Optional initial positive duration in seconds; browser media events supply the playback duration. |
 | `voice` | No | `boolean` | — | Uses the voice-note presentation with optional waveform and playback speed controls. |
@@ -1195,7 +1436,7 @@ Resolved optional card fields. Only id is required. Description and field values
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `title` | No | `string` | — | Visible embed title with inline Markdown and emojis; mentions stay as text. Links only when the URL is allowed. |
 | `url` | No | `string` | — | HTTP(S) for outgoing links/files; images use the separate shared media URL policy. |
-| `description` | No | `string` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | No | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `color` | No | `string` | — | Six-digit hex display color; invalid values fall back to component styling. |
 | `author` | No | `{ name: string; url?: string; iconUrl?: string; }` | — | Resolved author display metadata; not a fetch instruction. |
 | `thumbnail` | No | `MediaView` | — | Optional resolved thumbnail image. |
@@ -1813,7 +2054,7 @@ Supplied local command definition, not registration or a Discord interaction pay
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
-| `description` | Yes | `string` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Yes | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `application` | No | `string` | — | Resolved application label displayed in command suggestions. |
 | `arguments` | No | `readonly SlashCommandArgument[]` | — | Command argument definitions or invocation string-value record as specified by the type. |
 
@@ -1836,7 +2077,7 @@ Omit choices for free text; fixed choices use visible name and submitted value. 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `name` | Yes | `string` | — | Resolved display name, command/argument name or file name as indicated by the owning type. |
-| `description` | Yes | `string` | — | Command/option descriptive text, or Markdown in EmbedView. |
+| `description` | Yes | `string` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
 | `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
 | `choices` | No | `readonly { name: string; value: string; }[]` | — | Optional fixed name/value choices; omit for free text. |
 

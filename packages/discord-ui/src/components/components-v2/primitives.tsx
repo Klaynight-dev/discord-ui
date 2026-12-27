@@ -1,4 +1,4 @@
-import type { FileView, MediaView } from "@arcscord/discord-ui-core";
+import type { FileView, MediaView, ThumbnailSize } from "@arcscord/discord-ui-core";
 import type { CSSProperties, ReactNode } from "react";
 import { linkUrl } from "@arcscord/discord-ui-core";
 import { Markdown } from "../content/markdown";
@@ -44,10 +44,10 @@ export function TextDisplay({ content, referenceTime }: TextDisplayProps) {
   return <div className="dui-text-display"><Markdown content={content} referenceTime={referenceTime} /></div>;
 }
 
-export type ThumbnailProps = { media: MediaView };
+export type ThumbnailProps = { media: MediaView; size?: ThumbnailSize | undefined };
 
-export function Thumbnail({ media }: ThumbnailProps) {
-  return <div className="dui-thumbnail"><Media media={media} /></div>;
+export function Thumbnail({ media, size = "large-responsive" }: ThumbnailProps) {
+  return <div className={`dui-thumbnail dui-thumbnail-${size}`}><Media media={media} /></div>;
 }
 
 export type SeparatorProps = { divider?: boolean | undefined; spacing?: "small" | "large" | undefined };

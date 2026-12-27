@@ -1,7 +1,9 @@
-import type { ComponentHandlers, ComponentInteractionContext, MessageButtonView, MessageComponent, SelectValues } from "@arcscord/discord-ui-core";
+import type { ComponentHandlers, ComponentInteractionContext, MessageButtonView, MessageComponent, OverflowMenuView, SelectValues } from "@arcscord/discord-ui-core";
 import type { ReactNode } from "react";
 import { Emoji } from "../content/emoji";
 import { MediaGallery } from "../media/media-gallery";
+import { Collapsible, CollapsibleItem } from "./collapsible";
+import { OverflowMenu } from "./overflow-menu";
 import { ActionRow, Button, Container, File, LinkButton, Section, Separator, TextDisplay, Thumbnail } from "./primitives";
 import { SelectMenu } from "./select-menu";
 
@@ -18,7 +20,18 @@ export function MessageComponents({ components, referenceTime, messageId, select
       ? { componentId }
       : { componentId, messageId };
   }
-  function button(view: MessageButtonView): ReactNode {
+  function button(view: MessageButtonView | OverflowMenuView): ReactNode {
+    if (view.kind === "overflow-menu") {
+      return (
+        <OverflowMenu
+          key={view.id}
+          menu={view}
+          onItemClick={onButtonClick
+            ? id => onButtonClick(id, context(id))
+            : undefined}
+        />
+      );
+    }
     if (view.kind === "premium-button") {
       return (
         <Button
@@ -62,7 +75,7 @@ export function MessageComponents({ components, referenceTime, messageId, select
         <Section
           key={component.id}
           accessory={component.accessory.kind === "thumbnail"
-            ? <Thumbnail media={component.accessory.media} />
+            ? <Thumbnail media={component.accessory.media} size={component.accessory.size} />
             : button(component.accessory)}
         >
           {component.components.map(text => <TextDisplay key={text.id} content={text.content} referenceTime={referenceTime} />)}
@@ -86,6 +99,11 @@ export function MessageComponents({ components, referenceTime, messageId, select
               )
             : component.buttons.map(button)}
         </ActionRow>
+      );
+      case "collapsible": return (
+        <Collapsible key={component.id}>
+          {component.items.map(item => <CollapsibleItem key={item.id} label={item.label} description={item.description} expanded={item.expanded}>{item.components.map(render)}</CollapsibleItem>)}
+        </Collapsible>
       );
       case "file": return <File key={component.id} file={component} />;
       case "container": return <Container key={component.id} accentColor={component.accentColor} spoiler={component.spoiler}>{component.components.map(render)}</Container>;

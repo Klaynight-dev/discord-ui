@@ -1,13 +1,13 @@
 <script module lang="ts">
-  import type { MediaView } from "@arcscord/discord-ui-core";
+  import type { MediaView, ThumbnailSize } from "@arcscord/discord-ui-core";
 
-  export type ThumbnailProps = { media: MediaView };
+  export type ThumbnailProps = { media: MediaView; size?: ThumbnailSize | undefined };
 </script>
 
 <script lang="ts">
   import Media from "../media/Media.svelte";
 
-  const { media }: ThumbnailProps = $props();
+  const { media, size = "large-responsive" }: ThumbnailProps = $props();
 </script>
 
-<div class="dui-thumbnail"><Media {media} /></div>
+<div class={["dui-thumbnail", `dui-thumbnail-${size}`]}><Media {media} /></div>

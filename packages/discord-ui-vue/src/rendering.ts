@@ -36,6 +36,7 @@ export function defineRenderer<P extends object, Input extends object = P, S ext
   }
   const booleanProps = new Set([
     "disabled",
+    "expanded",
     "inline",
     "spoiler",
     "divider",

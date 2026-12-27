@@ -415,7 +415,7 @@ describe("discord API message conversion", () => {
     expect(source).toEqual(snapshot);
   });
 
-  it("skips preview overflow menus in action rows", () => {
+  it("skips empty overflow menus", () => {
     const rows: APIMessageTopLevelComponent[] = [
       {
         type: ComponentType.ActionRow,
@@ -444,6 +444,106 @@ describe("discord API message conversion", () => {
         ],
       },
     ]);
+  });
+
+  it("converts overflow menus, collapsibles and thumbnail sizes", () => {
+    const nodes: APIMessageTopLevelComponent[] = [
+      {
+        type: ComponentType.Section,
+        components: [
+          { type: ComponentType.TextDisplay, content: "Route" },
+        ],
+        accessory: {
+          type: ComponentType.OverflowMenu,
+          groups: [
+            {
+              label: "Manage",
+              components: [
+                {
+                  type: ComponentType.MenuActionItem,
+                  style: 1,
+                  custom_id: "edit",
+                  label: "Edit",
+                },
+                {
+                  type: ComponentType.MenuActionItem,
+                  style: 2,
+                  custom_id: "delete",
+                  label: "Delete",
+                },
+                {
+                  type: ComponentType.MenuActionItem,
+                  style: 3,
+                  url: "https://example.com",
+                  label: "Docs",
+                },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        type: ComponentType.Section,
+        components: [
+          { type: ComponentType.TextDisplay, content: "Photo" },
+        ],
+        accessory: {
+          type: ComponentType.Thumbnail,
+          media: { url: "https://example.com/a.png" },
+          size: 4,
+        },
+      },
+      {
+        type: ComponentType.Collapsible,
+        items: [
+          {
+            label: "Gear",
+            description: "Bring these",
+            expanded: true,
+            components: [
+              { type: ComponentType.TextDisplay, content: "Boots" },
+            ],
+          },
+        ],
+      },
+    ];
+    const view = fromDiscordMessageComponents(nodes);
+    expect(view).toMatchObject([
+      {
+        kind: "section",
+        accessory: {
+          kind: "overflow-menu",
+          groups: [
+            {
+              label: "Manage",
+              items: [
+                { id: "edit", label: "Edit" },
+                { id: "delete", style: "danger" },
+                { style: "link", url: "https://example.com" },
+              ],
+            },
+          ],
+        },
+      },
+      {
+        kind: "section",
+        accessory: { kind: "thumbnail", size: "small" },
+      },
+      {
+        kind: "collapsible",
+        items: [
+          {
+            label: "Gear",
+            description: "Bring these",
+            expanded: true,
+            components: [
+              { kind: "text-display", content: "Boots" },
+            ],
+          },
+        ],
+      },
+    ]);
+    expect(JSON.parse(JSON.stringify(view))).toEqual(view);
   });
 
   it("converts string, user, role, mentionable and channel menus with their defaults", () => {

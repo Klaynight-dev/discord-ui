@@ -24,6 +24,7 @@ export const themeTokenProperties = {
   link: "--discord-ui-link",
   accent: "--discord-ui-accent",
   warning: "--discord-ui-warning",
+  danger: "--discord-ui-danger",
   border: "--discord-ui-border",
   surface: "--discord-ui-surface",
   embedBorder: "--discord-ui-embed-border",

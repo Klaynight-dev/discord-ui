@@ -402,9 +402,9 @@ export async function buildReference() {
                 ? "reactions"
                 : /Embed/u.test(name)
                   ? "embeds"
-                  : /Media|File|Gallery|Thumbnail/u.test(name)
+                  : /Media|File|Gallery|ThumbnailView/u.test(name)
                     ? "media"
-                    : /Component|Container|Section|Separator|ActionRow|TextDisplay/u.test(name)
+                    : /Component|Container|Section|Separator|ActionRow|TextDisplay|ThumbnailSize|Menu|Collapsible/u.test(name)
                       ? "components-v2"
                       : "messages";
       text += `\n[Usage guide and runnable example](/docs/guides/${guide})\n`;

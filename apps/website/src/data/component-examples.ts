@@ -400,8 +400,8 @@ export const componentExamples: ComponentExample[] = ([
     id: "thumbnail",
     title: "Thumbnail",
     family: "Components V2",
-    description: "Fit an image into a section's accessory area.",
-    code: "() => <Thumbnail media={demoMedia} />",
+    description: "Fit an image into a section's accessory area, in one of five sizes.",
+    code: `() => <ActionRow>{["large", "medium", "small"].map(size => <Thumbnail key={size} media={demoMedia} size={size} />)}</ActionRow>`,
   },
   {
     id: "separator",
@@ -426,6 +426,53 @@ export const componentExamples: ComponentExample[] = ([
   const [clicked, setClicked] = useState("");
   return <><ActionRow>{["primary", "secondary", "success", "danger"].map(style => <Button key={style} style={style} label={style} onClick={() => setClicked(style)} />)}<Button label="Disabled" disabled /></ActionRow><p role="status">{clicked}</p></>;
 }`,
+  },
+  {
+    id: "overflow-menu",
+    title: "OverflowMenu",
+    family: "Components V2",
+    description: "Group secondary, dangerous and link actions behind a compact menu button.",
+    code: `function RouteActions() {
+  const [action, setAction] = useState("");
+  const menu = {
+    id: "route-menu",
+    kind: "overflow-menu",
+    groups: [
+      { id: "manage", label: "Manage route", items: [
+        { id: "edit", label: "Edit", description: "Change stops and timing", emoji: { name: "✏️" } },
+        { id: "archive", label: "Archive", disabled: true },
+        { id: "docs", label: "Open docs", style: "link", url: "https://ui.arcscord.dev/docs" },
+      ] },
+      { id: "danger", items: [{ id: "delete", label: "Delete", style: "danger" }] },
+    ],
+  };
+  return <><ActionRow><Button label="Join" /><OverflowMenu menu={menu} onItemClick={setAction} /></ActionRow><p role="status">{action}</p></>;
+}`,
+  },
+  {
+    id: "collapsible",
+    title: "Collapsible",
+    family: "Components V2",
+    description: "Tuck longer content into independently toggled sections.",
+    code: `() => <Collapsible>
+  <CollapsibleItem label="What to bring" description="Three essentials for the trail" expanded>
+    <TextDisplay content={"- Boots\\n- Water\\n- A warm layer"} />
+  </CollapsibleItem>
+  <CollapsibleItem label="Meeting point">
+    <TextDisplay content="Meet at the **north gate** at 9:00." />
+  </CollapsibleItem>
+</Collapsible>`,
+  },
+  {
+    id: "collapsible-item",
+    title: "CollapsibleItem",
+    family: "Components V2",
+    description: "A single section with a label, description and local open state.",
+    code: `() => <Collapsible>
+  <CollapsibleItem label="Release notes" description="Everything that changed this week">
+    <TextDisplay content="Faster previews and **new menus**." />
+  </CollapsibleItem>
+</Collapsible>`,
   },
   {
     id: "select-menu",

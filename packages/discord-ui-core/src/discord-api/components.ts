@@ -1,7 +1,7 @@
-import type { APIActionRowComponent, APIAttachment, APIButtonComponent, APIComponentInContainer, APIComponentInMessageActionRow, APIMessageTopLevelComponent, APISelectMenuComponent } from "discord-api-types/v10";
-import type { ActionRowView, ButtonView, ContainerChild, MessageButtonView, MessageComponent, SelectDefaultValue, SelectMenuView } from "../model/components";
+import type { APIActionRowComponent, APIAttachment, APIButtonComponent, APICollapsibleComponent, APIComponentInContainer, APIComponentInMessageActionRow, APIMessageTopLevelComponent, APIOverflowMenuComponent, APISelectMenuComponent } from "discord-api-types/v10";
+import type { ActionRowView, ButtonView, CollapsibleChild, CollapsibleItemView, ContainerChild, MenuActionItemView, MessageButtonView, MessageComponent, OverflowMenuGroupView, OverflowMenuView, SelectDefaultValue, SelectMenuView, ThumbnailSize as ThumbnailSizeView } from "../model/components";
 import type { ChannelEntityView, RoleView, UserView } from "../model/entities";
-import { ButtonStyle, ComponentType, SeparatorSpacingSize } from "discord-api-types/v10";
+import { ButtonStyle, ComponentType, MenuActionItemStyle, SeparatorSpacingSize, ThumbnailSize } from "discord-api-types/v10";
 import { emojiView, hexColor, isDisplayChannelType } from "./entities";
 import { fileView, galleryMediaView, mediaView, resolveMedia } from "./media";
 
@@ -73,6 +73,56 @@ function convertButton(button: APIButtonComponent, path: string): MessageButtonV
       }
     : undefined;
 }
+
+function convertOverflowMenu(menu: APIOverflowMenuComponent, path: string): OverflowMenuView | undefined {
+  const id = componentId(menu, path);
+  const groups = menu.groups.map((group, groupIndex): OverflowMenuGroupView => ({
+    id: `${id}:group:${groupIndex}`,
+    ...(group.label !== undefined
+      ? { label: group.label }
+      : {}),
+    items: group.components.map((item, index): MenuActionItemView => {
+      const emoji = item.emoji && emojiView(item.emoji);
+      const presentation = {
+        label: item.label,
+        ...(item.description !== undefined
+          ? { description: item.description }
+          : {}),
+        ...(emoji
+          ? { emoji }
+          : {}),
+        ...(item.disabled !== undefined
+          ? { disabled: item.disabled }
+          : {}),
+      };
+      return item.style === MenuActionItemStyle.Link
+        ? {
+            id: componentId(item, `${path}.${groupIndex}.${index}`),
+            style: "link",
+            url: item.url,
+            ...presentation,
+          }
+        : {
+            id: item.custom_id,
+            style: item.style === MenuActionItemStyle.Danger
+              ? "danger"
+              : "default",
+            ...presentation,
+          };
+    }),
+  })).filter(group => group.items.length > 0);
+  return groups.length
+    ? { id, kind: "overflow-menu", groups }
+    : undefined;
+}
+
+const thumbnailSizes = {
+  [ThumbnailSize.LargeResponsive]: "large-responsive",
+  [ThumbnailSize.Large]: "large",
+  [ThumbnailSize.MediumResponsive]: "medium-responsive",
+  [ThumbnailSize.Medium]: "medium",
+  [ThumbnailSize.Small]: "small",
+} satisfies Record<ThumbnailSize, ThumbnailSizeView>;
 
 function convertSelect(select: APISelectMenuComponent, options: DiscordMessageConversionOptions): SelectMenuView | undefined {
   const base = {
@@ -168,15 +218,19 @@ function defaultsFor<Type extends "user" | "role" | "channel">(values: readonly 
 
 export function convertActionRow(row: APIActionRowComponent<APIComponentInMessageActionRow>, path: string, options: DiscordMessageConversionOptions): ActionRowView | undefined {
   const id = componentId(row, path);
-  const buttons: MessageButtonView[] = [];
+  const buttons: (MessageButtonView | OverflowMenuView)[] = [];
   for (const [index, child] of row.components.entries()) {
     if (child.type === ComponentType.Button) {
       const button = convertButton(child, `${path}.${index}`);
       if (button)
         buttons.push(button);
     }
-    // Preview overflow menus have no display model yet and are skipped.
-    else if (child.type !== ComponentType.OverflowMenu) {
+    else if (child.type === ComponentType.OverflowMenu) {
+      const menu = convertOverflowMenu(child, `${path}.${index}`);
+      if (menu)
+        buttons.push(menu);
+    }
+    else {
       const select = convertSelect(child, options);
       if (select)
         return { id, kind: "action-row", select };
@@ -187,7 +241,7 @@ export function convertActionRow(row: APIActionRowComponent<APIComponentInMessag
     : undefined;
 }
 
-function convertChild(component: APIComponentInContainer, path: string, options: DiscordComponentConversionOptions): ContainerChild | undefined {
+function convertChild(component: Exclude<APIComponentInContainer, APICollapsibleComponent>, path: string, options: DiscordComponentConversionOptions): CollapsibleChild | undefined {
   const id = componentId(component, path);
   const attachments = options.attachments ?? [];
   switch (component.type) {
@@ -211,10 +265,19 @@ function convertChild(component: APIComponentInContainer, path: string, options:
         ? mediaView(accessoryId, source.media, attachments, source.description, source.spoiler)
         : undefined;
       const accessory = thumbnail
-        ? { id: accessoryId, kind: "thumbnail" as const, media: thumbnail }
+        ? {
+            id: accessoryId,
+            kind: "thumbnail" as const,
+            media: thumbnail,
+            ...(source.type === ComponentType.Thumbnail && source.size !== undefined && thumbnailSizes[source.size]
+              ? { size: thumbnailSizes[source.size] }
+              : {}),
+          }
         : source.type === ComponentType.Button
           ? convertButton(source, `${path}.accessory`)
-          : undefined;
+          : source.type === ComponentType.OverflowMenu
+            ? convertOverflowMenu(source, `${path}.accessory`)
+            : undefined;
       const components = component.components.flatMap((text, index) => text.type === ComponentType.TextDisplay
         ? [
             {
@@ -252,17 +315,37 @@ function convertChild(component: APIComponentInContainer, path: string, options:
   }
 }
 
+function convertContainerChild(component: APIComponentInContainer, path: string, options: DiscordComponentConversionOptions): ContainerChild | undefined {
+  if (component.type !== ComponentType.Collapsible)
+    return convertChild(component, path, options);
+  const id = componentId(component, path);
+  const items = component.items.map((item, itemIndex): CollapsibleItemView => ({
+    id: `${id}:item:${itemIndex}`,
+    label: item.label,
+    ...(item.description != null
+      ? { description: item.description }
+      : {}),
+    ...(item.expanded !== undefined
+      ? { expanded: item.expanded }
+      : {}),
+    components: item.components.map((child, index) => convertChild(child, `${path}.${itemIndex}.${index}`, options)).filter(child => child !== undefined),
+  }));
+  return items.length
+    ? { id, kind: "collapsible", items }
+    : undefined;
+}
+
 /** Convert a message's component array in order, omitting unsupported nodes. */
 export function fromDiscordMessageComponents(components: readonly APIMessageTopLevelComponent[], options: DiscordComponentConversionOptions = {}): MessageComponent[] {
   return components.map((component, index): MessageComponent | undefined => {
     const path = String(index);
     if (component.type !== ComponentType.Container)
-      return convertChild(component, path, options);
+      return convertContainerChild(component, path, options);
 
     return {
       id: componentId(component, path),
       kind: "container",
-      components: component.components.map((child, childIndex) => convertChild(child, `${path}.${childIndex}`, options)).filter(child => child !== undefined),
+      components: component.components.map((child, childIndex) => convertContainerChild(child, `${path}.${childIndex}`, options)).filter(child => child !== undefined),
       ...(component.spoiler !== undefined
         ? { spoiler: component.spoiler }
         : {}),

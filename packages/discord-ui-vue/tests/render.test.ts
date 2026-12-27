@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import { createSSRApp, h } from "vue";
 import { demoChannel } from "../../../fixtures/channel";
+import { scenarioMessages } from "../../../fixtures/comparison/scenarios";
 import { basicMessage, componentsV2Message, demoEntities, embedMessage, interactiveMessage, markdownMessage, mediaMessage, reactionsMessage, unavailableMessage } from "../../../fixtures/messages";
 import { renderHighlightedCode } from "../src/highlight";
 import * as VueUI from "../src/index";
@@ -45,6 +46,7 @@ describe("shared fixture SSR parity", () => {
       componentsV2Message,
       reactionsMessage,
       interactiveMessage,
+      scenarioMessages["menus-collapsibles"]!,
     ]) {
       it(`${theme}: ${message.id}`, async () => {
         const html = await render(VueUI.Message, { message }, theme);

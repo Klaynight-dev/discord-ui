@@ -15,7 +15,7 @@ See the installation guides for [React](https://ui.arcscord.dev/docs/installatio
 ## Features
 
 - Messages with Discord Markdown, embeds, media, attachments and replies.
-- Components V2, buttons, select menus and reactions.
+- Components V2, buttons, select and overflow menus, collapsibles and reactions.
 - Channels, threads and a composer with slash-command input.
 - Light, Ash and Dark themes with scoped CSS and customizable tokens.
 - Serializable display data and intent callbacks; your application owns network calls and persistence.

@@ -13,7 +13,10 @@ local simulation coverage; it is not Nuxt or live Discord certification.
 | ChannelList | ChannelList | ChannelListProps, ChannelListSlots, ChannelListEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | ChannelView | ChannelView | ChannelViewProps, ChannelViewSlots, ChannelViewEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | MessageList | MessageList | MessageListProps, MessageListSlots, MessageListEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
+| Collapsible | Collapsible | CollapsibleProps, CollapsibleSlots, CollapsibleEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
+| CollapsibleItem | CollapsibleItem | CollapsibleItemProps, CollapsibleItemSlots, CollapsibleItemEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | MessageComponents | MessageComponents | MessageComponentsProps, MessageComponentsSlots, MessageComponentsEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
+| OverflowMenu | OverflowMenu | OverflowMenuProps, OverflowMenuSlots, OverflowMenuEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | ActionRow | ActionRow | ActionRowProps, ActionRowSlots, ActionRowEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | Button | Button | ButtonProps, ButtonSlots, ButtonEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |
 | Container | Container | ContainerProps, ContainerSlots, ContainerEmits | Shared SSR / docs component coverage; interaction scenarios in vue.spec.ts |

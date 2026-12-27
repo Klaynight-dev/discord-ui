@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add `OverflowMenu`, `Collapsible` and `CollapsibleItem`, matching Discord's
+  December 2026 message components. In messages, menu actions are reported through
+  `button-click`.
+- Add `size` to `Thumbnail`.
+
+### Changed
+
+- Default thumbnails now shrink to 60px in narrow messages, matching Discord's new
+  default. Use `size="large"` to keep 85px everywhere.
+- These components need the Core release that adds their models and styles.
+
 ## 0.3.0
 
 ### Added

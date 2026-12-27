@@ -14,6 +14,69 @@ Signatures and field tables are extracted from the public TypeScript contracts. 
 
 [Public entry points](/docs/api/entry-points) · [API index](/docs/api-reference)
 
+## Collapsible
+
+<CodeBlock language="ts">{"import { Collapsible } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Joins CollapsibleItem sections in one bordered block. Sections open independently; it adds no accordion behavior.
+
+[Usage guide](/docs/guides/components-v2) · [Props type](#collapsibleprops)
+
+<CodeBlock language="ts">{"export function Collapsible({ children }: CollapsibleProps): import(\"react\").JSX.Element;"}</CodeBlock>
+
+### Props
+
+Optional props without a listed default remain absent; the behavior note describes local-state and wrapper fallbacks. Callback arguments are included in their type.
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `children` | Yes | `ReactNode` | — | Explicit React content/slots; not part of a serializable display snapshot. |
+
+<ReferenceExample id="collapsible" />
+
+## CollapsibleItem
+
+<CodeBlock language="ts">{"import { CollapsibleItem } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+A disclosure with a one-line label, optional two-line description and locally toggled content. expanded is only the initial state and no interaction is reported, matching Discord. Collapsed content stays mounted but hidden.
+
+[Usage guide](/docs/guides/components-v2) · [Props type](#collapsibleitemprops)
+
+<CodeBlock language="ts">{"export function CollapsibleItem({ label, description, expanded, children }: CollapsibleItemProps): import(\"react\").JSX.Element;"}</CodeBlock>
+
+### Props
+
+Optional props without a listed default remain absent; the behavior note describes local-state and wrapper fallbacks. Callback arguments are included in their type.
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `label` | Yes | `string` | — | Visible control/choice text; supply a meaningful accessible name. |
+| `description` | No | `string \| undefined` | — | Command, option, menu action or section descriptive text, or Markdown in EmbedView. |
+| `expanded` | No | `boolean \| undefined` | `false` | Initial open state; later toggles are local. |
+| `children` | Yes | `ReactNode` | — | Explicit React content/slots; not part of a serializable display snapshot. |
+
+<ReferenceExample id="collapsible-item" />
+
+## CollapsibleItemProps
+
+<CodeBlock language="ts">{"import type { CollapsibleItemProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+A disclosure with a one-line label, optional two-line description and locally toggled content. expanded is only the initial state and no interaction is reported, matching Discord. Collapsed content stays mounted but hidden.
+
+[Usage guide](/docs/guides/components-v2) · [Component](#collapsibleitem)
+
+<CodeBlock language="ts">{"export type CollapsibleItemProps = { label: string; description?: string | undefined; expanded?: boolean | undefined; children: ReactNode };"}</CodeBlock>
+
+## CollapsibleProps
+
+<CodeBlock language="ts">{"import type { CollapsibleProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Joins CollapsibleItem sections in one bordered block. Sections open independently; it adds no accordion behavior.
+
+[Usage guide](/docs/guides/components-v2) · [Component](#collapsible)
+
+<CodeBlock language="ts">{"export type CollapsibleProps = { children: ReactNode };"}</CodeBlock>
+
 ## MessageComponents
 
 <CodeBlock language="ts">{"import { MessageComponents } from \"@arcscord/discord-ui\";"}</CodeBlock>
@@ -54,11 +117,46 @@ Renders a serializable component tree. Standalone callers supply messageId when 
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageComponent](/docs/api/models#messagecomponent), [SelectValues](/docs/api/callbacks#selectvalues).
 
+## OverflowMenu
+
+<CodeBlock language="ts">{"import { OverflowMenu } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+A compact button opening a grouped action menu. Actions close the menu and report their ID; link items navigate to an allowed HTTP(S) URL without a callback. Arrow keys, Home and End move focus; Escape and outside presses close it.
+
+[Usage guide](/docs/guides/components-v2) · [Props type](#overflowmenuprops)
+
+<CodeBlock language="ts">{"export function OverflowMenu({ menu, onItemClick }: OverflowMenuProps): import(\"react\").JSX.Element;"}</CodeBlock>
+
+### Props
+
+Optional props without a listed default remain absent; the behavior note describes local-state and wrapper fallbacks. Callback arguments are included in their type.
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `menu` | Yes | `OverflowMenuView` | — | Menu model: one of the five select variants including all currently selected entities, or an overflow menu. |
+| `onItemClick` | No | `((id: string) => void) \| undefined` | — | Called with (itemId) after an action item is chosen; link items navigate instead. |
+
+<ReferenceExample id="overflow-menu" />
+
+Related types: [OverflowMenuView](/docs/api/models#overflowmenuview).
+
+## OverflowMenuProps
+
+<CodeBlock language="ts">{"import type { OverflowMenuProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+A compact button opening a grouped action menu. Actions close the menu and report their ID; link items navigate to an allowed HTTP(S) URL without a callback. Arrow keys, Home and End move focus; Escape and outside presses close it.
+
+[Usage guide](/docs/guides/components-v2) · [Component](#overflowmenu)
+
+<CodeBlock language="ts">{"export type OverflowMenuProps = { menu: OverflowMenuView; onItemClick?: ((id: string) => void) | undefined };"}</CodeBlock>
+
+Related types: [OverflowMenuView](/docs/api/models#overflowmenuview).
+
 ## ActionRow
 
 <CodeBlock language="ts">{"import { ActionRow } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Lays out React children in an action row. The serializable ActionRowView constrains a row to buttons or one select; the JSX primitive itself accepts React children.
+Lays out React children in an action row. The serializable ActionRowView constrains a row to buttons and overflow menus, or one select; the JSX primitive itself accepts React children.
 
 [Usage guide](/docs/guides/components-v2) · [Props type](#actionrowprops)
 
@@ -171,7 +269,7 @@ Optional props without a listed default remain absent; the behavior note describ
 
 <CodeBlock language="ts">{"import { Section } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Arranges React text/content children with an accessory. SectionView restricts the model to text-display children plus a required thumbnail or message-button accessory.
+Arranges React text/content children with an accessory. SectionView restricts the model to text-display children plus a required thumbnail, message-button or overflow-menu accessory.
 
 [Usage guide](/docs/guides/components-v2) · [Props type](#sectionprops)
 
@@ -184,7 +282,7 @@ Optional props without a listed default remain absent; the behavior note describ
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `children` | Yes | `ReactNode` | — | Explicit React content/slots; not part of a serializable display snapshot. |
-| `accessory` | Yes | `ReactNode` | — | Required section accessory: React node in props; thumbnail/message button in the display model. |
+| `accessory` | Yes | `ReactNode` | — | Required section accessory: React node in props; thumbnail, message button or overflow menu in the display model. |
 
 <ReferenceExample id="section" />
 
@@ -234,11 +332,11 @@ Optional props without a listed default remain absent; the behavior note describ
 
 <CodeBlock language="ts">{"import { Thumbnail } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Places a MediaView in thumbnail layout; URL policy, alt text, spoiler and failure behavior come from Media.
+Places a MediaView in thumbnail layout; URL policy, alt text, spoiler and failure behavior come from Media. size selects one of Discord's five sizes; responsive sizes shrink in narrow message layouts.
 
 [Usage guide](/docs/guides/components-v2) · [Props type](#thumbnailprops)
 
-<CodeBlock language="ts">{"export function Thumbnail({ media }: ThumbnailProps): import(\"react\").JSX.Element;"}</CodeBlock>
+<CodeBlock language="ts">{"export function Thumbnail({ media, size }: ThumbnailProps): import(\"react\").JSX.Element;"}</CodeBlock>
 
 ### Props
 
@@ -247,16 +345,17 @@ Optional props without a listed default remain absent; the behavior note describ
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `media` | Yes | `MediaView` | — | Image or video model(s), as indicated by the type. Follow the shared media policy. |
+| `size` | No | `ThumbnailSize \| undefined` | `"large-responsive"` | Already formatted file-size label, or the thumbnail display size, as indicated by the type. |
 
 <ReferenceExample id="thumbnail" />
 
-Related types: [MediaView](/docs/api/models#mediaview).
+Related types: [MediaView](/docs/api/models#mediaview), [ThumbnailSize](/docs/api/models#thumbnailsize).
 
 ## ActionRowProps
 
 <CodeBlock language="ts">{"import type { ActionRowProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Lays out React children in an action row. The serializable ActionRowView constrains a row to buttons or one select; the JSX primitive itself accepts React children.
+Lays out React children in an action row. The serializable ActionRowView constrains a row to buttons and overflow menus, or one select; the JSX primitive itself accepts React children.
 
 [Usage guide](/docs/guides/components-v2) · [Component](#actionrow)
 
@@ -308,7 +407,7 @@ Navigates to an allowed explicit HTTP(S) URL. Disabled or unsafe links render an
 
 <CodeBlock language="ts">{"import type { SectionProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Arranges React text/content children with an accessory. SectionView restricts the model to text-display children plus a required thumbnail or message-button accessory.
+Arranges React text/content children with an accessory. SectionView restricts the model to text-display children plus a required thumbnail, message-button or overflow-menu accessory.
 
 [Usage guide](/docs/guides/components-v2) · [Component](#section)
 
@@ -338,13 +437,13 @@ A Markdown content block for Components V2 and standalone composition. Timestamp
 
 <CodeBlock language="ts">{"import type { ThumbnailProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Places a MediaView in thumbnail layout; URL policy, alt text, spoiler and failure behavior come from Media.
+Places a MediaView in thumbnail layout; URL policy, alt text, spoiler and failure behavior come from Media. size selects one of Discord's five sizes; responsive sizes shrink in narrow message layouts.
 
 [Usage guide](/docs/guides/components-v2) · [Component](#thumbnail)
 
-<CodeBlock language="ts">{"export type ThumbnailProps = { media: MediaView };"}</CodeBlock>
+<CodeBlock language="ts">{"export type ThumbnailProps = { media: MediaView; size?: ThumbnailSize | undefined };"}</CodeBlock>
 
-Related types: [MediaView](/docs/api/models#mediaview).
+Related types: [MediaView](/docs/api/models#mediaview), [ThumbnailSize](/docs/api/models#thumbnailsize).
 
 ## SelectMenu
 
@@ -362,7 +461,7 @@ Optional props without a listed default remain absent; the behavior note describ
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
-| `menu` | Yes | `SelectMenuView` | — | One of the five discriminated menu models; include all currently selected entities. |
+| `menu` | Yes | `SelectMenuView` | — | Menu model: one of the five select variants including all currently selected entities, or an overflow menu. |
 | `values` | No | `readonly string[] \| undefined` | `Local menu defaults` | Controlled standalone values; omission uses local defaults. Duplicate/unavailable values are filtered. |
 | `onChange` | No | `((values: string[]) => void) \| undefined` | — | Proposed standalone selection values; update controlled values to accept. |
 

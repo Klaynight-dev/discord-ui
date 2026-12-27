@@ -113,6 +113,21 @@ content props accept typed Svelte snippets.
 | **showDateSeparators** | No | `boolean` |
 | **groupWindowMinutes** | No | `number \| undefined` |
 
+## Collapsible
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| **children** | Yes | `Snippet<[]>` |
+
+## CollapsibleItem
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| **label** | Yes | `string` |
+| **description** | No | `string \| undefined` |
+| **expanded** | No | `boolean \| undefined` |
+| **children** | Yes | `Snippet<[]>` |
+
 ## Container
 
 | Prop | Required | Type |
@@ -296,6 +311,13 @@ content props accept typed Svelte snippets.
 | --- | --- | --- |
 | **timestamp** | Yes | `string` |
 
+## OverflowMenu
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| **menu** | Yes | `OverflowMenuView` |
+| **onItemClick** | No | `((id: string) => void) \| undefined` |
+
 ## Reactions
 
 | Prop | Required | Type |
@@ -392,6 +414,7 @@ content props accept typed Svelte snippets.
 | Prop | Required | Type |
 | --- | --- | --- |
 | **media** | Yes | `MediaView` |
+| **size** | No | `ThumbnailSize \| undefined` |
 
 ## Video
 

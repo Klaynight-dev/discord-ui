@@ -1,6 +1,7 @@
 import type { MessageView } from "../src/index";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
+import { scenarioMessages } from "../../../fixtures/comparison/scenarios";
 import { Container, DiscordUI, File, LinkButton, Message, Section, TextDisplay, Thumbnail } from "../src/index";
 
 it("renders a typed V2 message with sections, thumbnail, gallery and link buttons", () => {
@@ -135,4 +136,12 @@ it("does not expose unsafe file URLs and keeps spoiler files concealed", () => {
     </DiscordUI>,
   );
   expect(hidden).not.toContain("Hidden file");
+});
+
+it("renders closed menus, initial sections and thumbnail sizes on the server", () => {
+  const html = renderToStaticMarkup(<DiscordUI><Message message={scenarioMessages["menus-collapsibles"]!} /></DiscordUI>);
+  expect(html).toContain("aria-haspopup=\"menu\" aria-expanded=\"false\"");
+  expect(html).not.toContain("role=\"menu\"");
+  expect(html.match(/dui-collapsible-content" hidden=""/gu)).toHaveLength(1);
+  expect(html).toContain("north gate");
 });

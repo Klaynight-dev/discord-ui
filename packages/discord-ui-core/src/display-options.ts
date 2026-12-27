@@ -26,6 +26,7 @@ export type UILabels = Partial<typeof defaultMediaLabels> & {
   removeSelection?: string;
   selectNoResults?: string;
   selectNoOptions?: string;
+  overflowMenu?: string;
   userOnline?: string;
   userIdle?: string;
   userDnd?: string;
@@ -110,6 +111,7 @@ export const defaultDisplayOptions: BaseDisplayOptions = {
     removeSelection: "Remove {name}",
     selectNoResults: "No results found",
     selectNoOptions: "No options available",
+    overflowMenu: "More options",
     userOnline: "online",
     userIdle: "idle",
     userDnd: "dnd",
