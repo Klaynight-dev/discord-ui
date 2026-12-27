@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 
 ### Added
 
@@ -13,7 +13,12 @@
 
 - Default thumbnails now shrink to 60px in narrow messages, matching Discord's new
   default. Use `size="large"` to keep 85px everywhere.
-- These components need the Core release that adds their models and styles.
+
+### Migration from 0.5.x
+
+- Require Core `^0.5.0`. Exhaustive checks over `ActionRowView.buttons`,
+  `SectionView.accessory` or `ContainerChild` need branches for `overflow-menu` and
+  `collapsible`.
 
 ## 0.5.0
 

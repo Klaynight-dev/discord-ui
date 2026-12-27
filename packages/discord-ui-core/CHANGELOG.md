@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 ### Added
 
@@ -13,10 +13,16 @@
 ### Changed
 
 - Widen `ActionRowView.buttons` and `SectionView.accessory` with `OverflowMenuView`,
-  and `ContainerChild` with `CollapsibleView`. Exhaustive checks need a new branch.
+  and `ContainerChild` with `CollapsibleView`.
 - Default thumbnails now shrink to 60px in narrow messages, matching Discord's new
   default. Use `size: "large"` to keep 85px everywhere.
 - Update `discord-api-types` to the `0.38.64` baseline.
+
+### Migration from 0.4.x
+
+- Exhaustive checks over `ActionRowView.buttons`, `SectionView.accessory` or
+  `ContainerChild` need branches for `overflow-menu` and `collapsible`.
+- Adapters must be updated together with Core because shared styles changed.
 
 ## 0.4.0
 
