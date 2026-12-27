@@ -46,6 +46,9 @@ export type UILabels = Partial<typeof defaultMediaLabels> & {
   ephemeralNotice: string;
   dismissMessage: string;
   downloadFile: string;
+  cancel: string;
+  submit: string;
+  closeModal: string;
   reactions: string;
   thread: string;
   openThread: string;
@@ -131,6 +134,9 @@ export const defaultDisplayOptions: BaseDisplayOptions = {
     ephemeralNotice: "Only you can see this",
     dismissMessage: "Dismiss message",
     downloadFile: "Download {name}",
+    cancel: "Cancel",
+    submit: "Submit",
+    closeModal: "Close",
     reactions: "Reactions",
     thread: "Thread",
     openThread: "Open thread",

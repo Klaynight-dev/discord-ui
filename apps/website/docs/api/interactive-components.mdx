@@ -113,9 +113,46 @@ Renders a serializable component tree. Standalone callers supply messageId when 
 
 [Usage guide](/docs/guides/components-v2) · [Component](#messagecomponents)
 
-<CodeBlock language="ts">{"export type MessageComponentsProps = ComponentHandlers & {\n  components: readonly MessageComponent[];\n  referenceTime?: string | undefined;\n  messageId?: string | undefined;\n  selectValues?: SelectValues | undefined;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageComponentsProps = ComponentHandlers & {\r\n  components: readonly MessageComponent[];\r\n  referenceTime?: string | undefined;\r\n  messageId?: string | undefined;\r\n  selectValues?: SelectValues | undefined;\r\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageComponent](/docs/api/models#messagecomponent), [SelectValues](/docs/api/callbacks#selectvalues).
+
+## Modal
+
+<CodeBlock language="ts">{"import { Modal } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; checkbox group and select minimums are not enforced. It does not trap focus or add a backdrop: the host owns the dialog.
+
+[Usage guide](/docs/guides/interactions) · [Props type](#modalprops)
+
+<CodeBlock language="ts">{"export function Modal(props: ModalProps): import(\"react\").JSX.Element;"}</CodeBlock>
+
+### Props
+
+Optional props without a listed default remain absent; the behavior note describes local-state and wrapper fallbacks. Callback arguments are included in their type.
+
+| Field | Required | Type | Default / fallback | Meaning |
+| --- | --- | --- | --- | --- |
+| `onSubmit` | No | `((values: ModalValues, modalId: string) => void) \| undefined` | — | Called with the field values and modal ID when the form passes native validation. |
+| `onClose` | No | `((modalId: string) => void) \| undefined` | — | Close intent with no arguments; host hides the panel. |
+| `modal` | Yes | `ModalView` | — | Resolved modal view; another ID remounts the form. |
+| `referenceTime` | No | `string \| undefined` | — | Stable ISO reference for relative timestamps. Renderer-specific fallback is explained above. |
+
+<ReferenceExample id="modal" />
+
+Related types: [ModalHandlers](/docs/api/models#modalhandlers), [ModalView](/docs/api/models#modalview).
+
+## ModalProps
+
+<CodeBlock language="ts">{"import type { ModalProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
+
+Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; checkbox group and select minimums are not enforced. It does not trap focus or add a backdrop: the host owns the dialog.
+
+[Usage guide](/docs/guides/interactions) · [Component](#modal)
+
+<CodeBlock language="ts">{"export type ModalProps = ModalHandlers & { modal: ModalView; referenceTime?: string | undefined };"}</CodeBlock>
+
+Related types: [ModalHandlers](/docs/api/models#modalhandlers), [ModalView](/docs/api/models#modalview).
 
 ## OverflowMenu
 
@@ -477,7 +514,7 @@ A five-variant select over a complete resolved snapshot. Omit values for local d
 
 [Usage guide](/docs/guides/interactions) · [Component](#selectmenu)
 
-<CodeBlock language="ts">{"export type SelectMenuProps = {\n  menu: SelectMenuView;\n  values?: readonly string[] | undefined;\n  onChange?: ((values: string[]) => void) | undefined;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type SelectMenuProps = {\r\n  menu: SelectMenuView;\r\n  values?: readonly string[] | undefined;\r\n  onChange?: ((values: string[]) => void) | undefined;\r\n};"}</CodeBlock>
 
 Related types: [SelectMenuView](/docs/api/models#selectmenuview).
 
@@ -544,7 +581,7 @@ Shows positive safe-integer counts. With onToggle, buttons report the reaction I
 
 [Usage guide](/docs/guides/reactions) · [Component](#reactions)
 
-<CodeBlock language="ts">{"export type ReactionsProps = {\n  reactions: readonly ReactionView[];\n  onToggle?: ((reactionId: string) => void) | undefined;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ReactionsProps = {\r\n  reactions: readonly ReactionView[];\r\n  onToggle?: ((reactionId: string) => void) | undefined;\r\n};"}</CodeBlock>
 
 Related types: [ReactionView](/docs/api/models#reactionview).
 
