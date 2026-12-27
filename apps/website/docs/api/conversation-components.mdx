@@ -52,7 +52,7 @@ Controlled plain-text draft plus local slash-command/argument editing. onSend re
 
 [Usage guide](/docs/guides/composer) · [Component](#channelcomposer)
 
-<CodeBlock language="ts">{"export type ChannelComposerProps = {\r\n  channelName: string;\r\n  value: string;\r\n  onValueChange: (value: string) => void;\r\n  onSend?: ((content: string) => void) | undefined;\r\n  commands?: readonly SlashCommand[] | undefined;\r\n  onSlashCommand?: SlashCommandHandler | undefined;\r\n  disabled?: boolean;\r\n  leading?: ReactNode;\r\n  trailing?: ReactNode;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ChannelComposerProps = {\n  channelName: string;\n  value: string;\n  onValueChange: (value: string) => void;\n  onSend?: ((content: string) => void) | undefined;\n  commands?: readonly SlashCommand[] | undefined;\n  onSlashCommand?: SlashCommandHandler | undefined;\n  disabled?: boolean;\n  leading?: ReactNode;\n  trailing?: ReactNode;\n};"}</CodeBlock>
 
 Related types: [SlashCommand](/docs/api/models#slashcommand), [SlashCommandHandler](/docs/api/callbacks#slashcommandhandler).
 
@@ -91,7 +91,7 @@ Displays a channel name/topic and optional React action slot. It is independent 
 
 [Usage guide](/docs/guides/channels) · [Component](#channelheader)
 
-<CodeBlock language="ts">{"export type ChannelHeaderProps = {\r\n  name: string;\r\n  topic?: string | undefined;\r\n  actions?: ReactNode;\r\n  channelType?: ChannelType | undefined;\r\n  locked?: boolean | undefined;\r\n  rules?: boolean | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ChannelHeaderProps = {\n  name: string;\n  topic?: string | undefined;\n  actions?: ReactNode;\n  channelType?: ChannelType | undefined;\n  locked?: boolean | undefined;\n  rules?: boolean | undefined;\n};"}</CodeBlock>
 
 Related types: [ChannelType](/docs/api/models#channeltype).
 
@@ -128,7 +128,7 @@ Renders channels grouped by category from ordered snapshots. Rows become buttons
 
 [Usage guide](/docs/guides/channels) · [Component](#channellist)
 
-<CodeBlock language="ts">{"export type ChannelListProps = {\r\n  categories: readonly ChannelCategoryView[];\r\n  /** Accessible name of the navigation landmark. */\r\n  label?: string | undefined;\r\n  activeChannelId?: string | undefined;\r\n  /** Rows are buttons only when this is provided; the host owns navigation. */\r\n  onChannelClick?: ((channelId: string) => void) | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ChannelListProps = {\n  categories: readonly ChannelCategoryView[];\n  /** Accessible name of the navigation landmark. */\n  label?: string | undefined;\n  activeChannelId?: string | undefined;\n  /** Rows are buttons only when this is provided; the host owns navigation. */\n  onChannelClick?: ((channelId: string) => void) | undefined;\n};"}</CodeBlock>
 
 Related types: [ChannelCategoryView](/docs/api/models#channelcategoryview).
 
@@ -187,7 +187,7 @@ Displays header, ordered history, built-in composer and loaded linked threads. D
 
 [Usage guide](/docs/guides/channels) · [Component](#channelview)
 
-<CodeBlock language="ts">{"export type ChannelViewProps = ComponentHandlers & MessageInteractionHandlers & {\r\n  selectValuesByMessage?: SelectValuesByMessage | undefined;\r\n  channel: ChannelViewModel;\r\n  onReactionToggle?: ReactionToggleHandler | undefined;\r\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\r\n  height?: CSSProperties[\"height\"];\r\n  header?: ReactNode;\r\n  composer?: ReactNode | false;\r\n  onSend?: ((content: string) => void) | undefined;\r\n  /** Omit for local navigation; null explicitly closes the controlled thread. */\r\n  activeThreadId?: string | null | undefined;\r\n  onThreadOpen?: ((threadId: string) => void) | undefined;\r\n  onThreadClose?: (() => void) | undefined;\r\n  onThreadSend?: ((threadId: string, content: string) => void) | undefined;\r\n  commands?: readonly SlashCommand[];\r\n  onSlashCommand?: SlashCommandHandler;\r\n  composerDisabled?: boolean;\r\n  autoScroll?: boolean;\r\n  showDateSeparators?: boolean;\r\n  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */\r\n  groupWindowMinutes?: number | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ChannelViewProps = ComponentHandlers & MessageInteractionHandlers & {\n  selectValuesByMessage?: SelectValuesByMessage | undefined;\n  channel: ChannelViewModel;\n  onReactionToggle?: ReactionToggleHandler | undefined;\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\n  height?: CSSProperties[\"height\"];\n  header?: ReactNode;\n  composer?: ReactNode | false;\n  onSend?: ((content: string) => void) | undefined;\n  /** Omit for local navigation; null explicitly closes the controlled thread. */\n  activeThreadId?: string | null | undefined;\n  onThreadOpen?: ((threadId: string) => void) | undefined;\n  onThreadClose?: (() => void) | undefined;\n  onThreadSend?: ((threadId: string, content: string) => void) | undefined;\n  commands?: readonly SlashCommand[];\n  onSlashCommand?: SlashCommandHandler;\n  composerDisabled?: boolean;\n  autoScroll?: boolean;\n  showDateSeparators?: boolean;\n  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */\n  groupWindowMinutes?: number | undefined;\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageInteractionHandlers](/docs/api/callbacks#messageinteractionhandlers), [SelectValuesByMessage](/docs/api/callbacks#selectvaluesbymessage), [ChannelViewModel](/docs/api/models#channelviewmodel), [ReactionToggleHandler](/docs/api/callbacks#reactiontogglehandler), [SlashCommand](/docs/api/models#slashcommand), [SlashCommandHandler](/docs/api/callbacks#slashcommandhandler).
 
@@ -238,7 +238,7 @@ Renders supplied array order and optional date separators in the wrapper time zo
 
 [Usage guide](/docs/guides/channels) · [Component](#messagelist)
 
-<CodeBlock language="ts">{"export type MessageListProps = ComponentHandlers & MessageInteractionHandlers & {\r\n  selectValuesByMessage?: SelectValuesByMessage | undefined;\r\n  onReactionToggle?: ReactionToggleHandler | undefined;\r\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\r\n  messages: readonly MessageView[];\r\n  showDateSeparators?: boolean;\r\n  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */\r\n  groupWindowMinutes?: number | undefined;\r\n  showThreadPreviews?: boolean | undefined;\r\n  onThreadOpen?: ((id: string) => void) | undefined;\r\n  activeThreadId?: string | undefined;\r\n  availableThreadIds?: readonly string[] | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageListProps = ComponentHandlers & MessageInteractionHandlers & {\n  selectValuesByMessage?: SelectValuesByMessage | undefined;\n  onReactionToggle?: ReactionToggleHandler | undefined;\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\n  messages: readonly MessageView[];\n  showDateSeparators?: boolean;\n  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */\n  groupWindowMinutes?: number | undefined;\n  showThreadPreviews?: boolean | undefined;\n  onThreadOpen?: ((id: string) => void) | undefined;\n  activeThreadId?: string | undefined;\n  availableThreadIds?: readonly string[] | undefined;\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageInteractionHandlers](/docs/api/callbacks#messageinteractionhandlers), [SelectValuesByMessage](/docs/api/callbacks#selectvaluesbymessage), [ReactionToggleHandler](/docs/api/callbacks#reactiontogglehandler), [MessageView](/docs/api/models#messageview).
 
@@ -289,7 +289,7 @@ Renders supplied replies and optionally prepends parentMessage. The composer has
 
 [Usage guide](/docs/guides/threads) · [Component](#threadpanel)
 
-<CodeBlock language="ts">{"export type ThreadPanelProps = ComponentHandlers & MessageInteractionHandlers & {\r\n  selectValuesByMessage?: SelectValuesByMessage | undefined;\r\n  thread: ThreadView;\r\n  onReactionToggle?: ReactionToggleHandler | undefined;\r\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\r\n  parentMessage?: MessageView | undefined;\r\n  onClose?: (() => void) | undefined;\r\n  onSend?: ((content: string) => void) | undefined;\r\n  composerDisabled?: boolean | undefined;\r\n  autoScroll?: boolean | undefined;\r\n  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */\r\n  groupWindowMinutes?: number | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ThreadPanelProps = ComponentHandlers & MessageInteractionHandlers & {\n  selectValuesByMessage?: SelectValuesByMessage | undefined;\n  thread: ThreadView;\n  onReactionToggle?: ReactionToggleHandler | undefined;\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\n  parentMessage?: MessageView | undefined;\n  onClose?: (() => void) | undefined;\n  onSend?: ((content: string) => void) | undefined;\n  composerDisabled?: boolean | undefined;\n  autoScroll?: boolean | undefined;\n  /** Groups consecutive messages from one author within this many minutes; `0` disables grouping. */\n  groupWindowMinutes?: number | undefined;\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageInteractionHandlers](/docs/api/callbacks#messageinteractionhandlers), [SelectValuesByMessage](/docs/api/callbacks#selectvaluesbymessage), [ThreadView](/docs/api/models#threadview), [ReactionToggleHandler](/docs/api/callbacks#reactiontogglehandler), [MessageView](/docs/api/models#messageview).
 
@@ -327,7 +327,7 @@ Displays a resolved summary/count and optional escaped last-message snapshot. Wi
 
 [Usage guide](/docs/guides/threads) · [Component](#threadpreview)
 
-<CodeBlock language="ts">{"export type ThreadPreviewProps = UserInteractionHandlers & {\r\n  thread: ThreadSummaryView;\r\n  onOpen?: ((id: string) => void) | undefined;\r\n  active?: boolean | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ThreadPreviewProps = UserInteractionHandlers & {\n  thread: ThreadSummaryView;\n  onOpen?: ((id: string) => void) | undefined;\n  active?: boolean | undefined;\n};"}</CodeBlock>
 
 Related types: [UserInteractionHandlers](/docs/api/callbacks#userinteractionhandlers), [ThreadSummaryView](/docs/api/models#threadsummaryview).
 

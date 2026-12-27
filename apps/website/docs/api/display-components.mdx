@@ -152,7 +152,7 @@ Parses supported Discord formatting into React nodes. Mentions use resolved enti
 
 [Usage guide](/docs/guides/markdown) · [Component](#markdown)
 
-<CodeBlock language="ts">{"export type MarkdownProps = MentionInteractionHandlers & {\r\n  content: string;\r\n  referenceTime?: string | undefined;\r\n  /** Render only inline formatting and emojis, as in embed titles and field names. */\r\n  inline?: boolean | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MarkdownProps = MentionInteractionHandlers & {\n  content: string;\n  referenceTime?: string | undefined;\n  /** Render only inline formatting and emojis, as in embed titles and field names. */\n  inline?: boolean | undefined;\n};"}</CodeBlock>
 
 Related types: [MentionInteractionHandlers](/docs/api/callbacks#mentioninteractionhandlers).
 
@@ -248,7 +248,7 @@ Related types: [DisplayOptions](/docs/api/display-components#displayoptions), [U
 
 Display configuration, not a serializable message model: renderCode is a callback. DiscordUI accepts a partial configuration, and partial labels, while this type describes the complete configuration.
 
-<CodeBlock language="ts">{"export type DisplayOptions = BaseDisplayOptions & {\r\n  icons?: ChannelIcons<ComponentType> | undefined;\r\n  renderCode?: ((content: string, language: string) => ReactNode) | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type DisplayOptions = BaseDisplayOptions & {\n  icons?: ChannelIcons<ComponentType> | undefined;\n  renderCode?: ((content: string, language: string) => ReactNode) | undefined;\n};"}</CodeBlock>
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
@@ -598,7 +598,7 @@ Renders a complete classic or Components V2 snapshot, with optional reply, edits
 
 [Usage guide](/docs/guides/messages) · [Component](#message)
 
-<CodeBlock language="ts">{"export type MessageProps = ComponentHandlers & MessageInteractionHandlers & {\r\n  onReactionToggle?: ReactionToggleHandler | undefined;\r\n  message: MessageView;\r\n  selectValues?: SelectValues | undefined;\r\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\r\n  onThreadOpen?: ((id: string) => void) | undefined;\r\n  activeThreadId?: string | undefined;\r\n  showThreadPreview?: boolean | undefined;\r\n  /** Continues the previous message's group: hides the avatar and header. Ignored for replies. */\r\n  grouped?: boolean | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageProps = ComponentHandlers & MessageInteractionHandlers & {\n  onReactionToggle?: ReactionToggleHandler | undefined;\n  message: MessageView;\n  selectValues?: SelectValues | undefined;\n  onEphemeralDismiss?: ((messageId: string) => void) | undefined;\n  onThreadOpen?: ((id: string) => void) | undefined;\n  activeThreadId?: string | undefined;\n  showThreadPreview?: boolean | undefined;\n  /** Continues the previous message's group: hides the avatar and header. Ignored for replies. */\n  grouped?: boolean | undefined;\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageInteractionHandlers](/docs/api/callbacks#messageinteractionhandlers), [ReactionToggleHandler](/docs/api/callbacks#reactiontogglehandler), [MessageView](/docs/api/models#messageview), [SelectValues](/docs/api/callbacks#selectvalues).
 
@@ -669,7 +669,7 @@ Composes explicit avatar, reply, header, body and footer React slots. Its mentio
 
 [Usage guide](/docs/guides/messages) · [Component](#messageframe)
 
-<CodeBlock language="ts">{"export type MessageFrameProps = {\r\n  onContextMenu?: MouseEventHandler<HTMLElement> | undefined;\r\n  hasThread?: boolean;\r\n  ephemeral?: boolean;\r\n  mentioned?: boolean;\r\n  grouped?: boolean;\r\n  reply?: ReactNode;\r\n  avatar?: ReactNode;\r\n  header?: ReactNode;\r\n  footer?: ReactNode;\r\n  children: ReactNode;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageFrameProps = {\n  onContextMenu?: MouseEventHandler<HTMLElement> | undefined;\n  hasThread?: boolean;\n  ephemeral?: boolean;\n  mentioned?: boolean;\n  grouped?: boolean;\n  reply?: ReactNode;\n  avatar?: ReactNode;\n  header?: ReactNode;\n  footer?: ReactNode;\n  children: ReactNode;\n};"}</CodeBlock>
 
 ## MessageHeader
 

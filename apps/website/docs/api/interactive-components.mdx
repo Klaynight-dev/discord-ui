@@ -113,7 +113,7 @@ Renders a serializable component tree. Standalone callers supply messageId when 
 
 [Usage guide](/docs/guides/components-v2) · [Component](#messagecomponents)
 
-<CodeBlock language="ts">{"export type MessageComponentsProps = ComponentHandlers & {\r\n  components: readonly MessageComponent[];\r\n  referenceTime?: string | undefined;\r\n  messageId?: string | undefined;\r\n  selectValues?: SelectValues | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type MessageComponentsProps = ComponentHandlers & {\n  components: readonly MessageComponent[];\n  referenceTime?: string | undefined;\n  messageId?: string | undefined;\n  selectValues?: SelectValues | undefined;\n};"}</CodeBlock>
 
 Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [MessageComponent](/docs/api/models#messagecomponent), [SelectValues](/docs/api/callbacks#selectvalues).
 
@@ -514,7 +514,7 @@ A five-variant select over a complete resolved snapshot. Omit values for local d
 
 [Usage guide](/docs/guides/interactions) · [Component](#selectmenu)
 
-<CodeBlock language="ts">{"export type SelectMenuProps = {\r\n  menu: SelectMenuView;\r\n  values?: readonly string[] | undefined;\r\n  onChange?: ((values: string[]) => void) | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type SelectMenuProps = {\n  menu: SelectMenuView;\n  values?: readonly string[] | undefined;\n  onChange?: ((values: string[]) => void) | undefined;\n};"}</CodeBlock>
 
 Related types: [SelectMenuView](/docs/api/models#selectmenuview).
 
@@ -581,7 +581,7 @@ Shows positive safe-integer counts. With onToggle, buttons report the reaction I
 
 [Usage guide](/docs/guides/reactions) · [Component](#reactions)
 
-<CodeBlock language="ts">{"export type ReactionsProps = {\r\n  reactions: readonly ReactionView[];\r\n  onToggle?: ((reactionId: string) => void) | undefined;\r\n};"}</CodeBlock>
+<CodeBlock language="ts">{"export type ReactionsProps = {\n  reactions: readonly ReactionView[];\n  onToggle?: ((reactionId: string) => void) | undefined;\n};"}</CodeBlock>
 
 Related types: [ReactionView](/docs/api/models#reactionview).
 
