@@ -7,6 +7,14 @@ export type ButtonView = { id: string; kind: "button"; label: string; ariaLabel?
 /** Premium product details are supplied by the host application, without API calls. */
 export type PremiumButtonView = { id: string; kind: "premium-button"; skuId: string; label: string; ariaLabel?: string; disabled?: boolean };
 export type MessageButtonView = LinkButtonView | ButtonView | PremiumButtonView;
+type MenuActionItemBase = { id: string; label: string; description?: string; disabled?: boolean; emoji?: { name: string; image?: string } };
+/** Action items report their ID through onButtonClick; link items only navigate. */
+export type MenuActionItemView = MenuActionItemBase & (
+  | { style?: "default" | "danger"; url?: never }
+  | { style: "link"; url: string }
+);
+export type OverflowMenuGroupView = { id: string; label?: string; items: readonly MenuActionItemView[] };
+export type OverflowMenuView = { id: string; kind: "overflow-menu"; ariaLabel?: string; groups: readonly OverflowMenuGroupView[] };
 type SelectValue = { value: string; label: string };
 type NoStringFields = { description?: never; emoji?: never; default?: never };
 type NoUserFields = { avatarUrl?: never; username?: never; status?: never; bot?: never; verified?: never };
@@ -82,19 +90,26 @@ export type SelectValues = Readonly<Record<string, readonly string[] | undefined
 /** Message IDs scope selections when component IDs are reused across conversations. */
 export type SelectValuesByMessage = Readonly<Record<string, SelectValues | undefined>>;
 export type ComponentHandlers = {
+  /** Receives button IDs and overflow menu action item IDs. */
   onButtonClick?: ((id: string, context: ComponentInteractionContext) => void) | undefined;
   onSelectChange?: ((id: string, values: string[], context: ComponentInteractionContext) => void) | undefined;
   onPremiumClick?: ((skuId: string, context: ComponentInteractionContext) => void) | undefined;
 };
-export type ThumbnailView = { id: string; kind: "thumbnail"; media: MediaView };
-export type SectionView = { id: string; kind: "section"; components: readonly TextDisplayView[]; accessory: ThumbnailView | MessageButtonView };
+/** Responsive sizes use the next smaller size in narrow layouts. */
+export type ThumbnailSize = "large-responsive" | "large" | "medium-responsive" | "medium" | "small";
+export type ThumbnailView = { id: string; kind: "thumbnail"; media: MediaView; size?: ThumbnailSize };
+export type SectionView = { id: string; kind: "section"; components: readonly TextDisplayView[]; accessory: ThumbnailView | MessageButtonView | OverflowMenuView };
 export type GalleryView = { id: string; kind: "media-gallery"; items: readonly MessageMediaView[] };
 export type SeparatorView = { id: string; kind: "separator"; divider?: boolean; spacing?: "small" | "large" };
 export type ActionRowView = { id: string; kind: "action-row" } & (
-  | { buttons: readonly MessageButtonView[]; select?: never }
+  | { buttons: readonly (MessageButtonView | OverflowMenuView)[]; select?: never }
   | { select: SelectMenuView; buttons?: never }
 );
-export type ContainerChild = TextDisplayView | SectionView | GalleryView | SeparatorView | ActionRowView | FileView;
+export type CollapsibleChild = TextDisplayView | SectionView | GalleryView | SeparatorView | ActionRowView | FileView;
+/** Labels and descriptions are plain text. expanded is only the initial state. */
+export type CollapsibleItemView = { id: string; label: string; description?: string; expanded?: boolean; components: readonly CollapsibleChild[] };
+export type CollapsibleView = { id: string; kind: "collapsible"; items: readonly CollapsibleItemView[] };
+export type ContainerChild = CollapsibleChild | CollapsibleView;
 export type ContainerView = { id: string; kind: "container"; accentColor?: string; spoiler?: boolean; components: readonly ContainerChild[] };
 export type MessageComponent = ContainerChild | ContainerView;
 export type ComponentsV2Body = { kind: "components-v2"; components: readonly MessageComponent[] };

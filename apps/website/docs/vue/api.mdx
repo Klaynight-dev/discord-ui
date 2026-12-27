@@ -142,6 +142,27 @@ Slots: none.
 
 Events: `user-click`, `user-context-menu`, `mention-click`, `mention-context-menu`, `message-context-menu`, `button-click`, `select-change`, `premium-click`, `reaction-toggle`, `ephemeral-dismiss`, `thread-open`.
 
+## Collapsible
+
+| Prop / event listener | Required | Type |
+| --- | --- | --- |
+
+Slots: `default`.
+
+Events: none.
+
+## CollapsibleItem
+
+| Prop / event listener | Required | Type |
+| --- | --- | --- |
+| `label` | Yes | `string` |
+| `description` | No | `string \| undefined` |
+| `expanded` | No | `boolean \| undefined` |
+
+Slots: `default`.
+
+Events: none.
+
 ## MessageComponents
 
 | Prop / event listener | Required | Type |
@@ -157,6 +178,17 @@ Events: `user-click`, `user-context-menu`, `mention-click`, `mention-context-men
 Slots: none.
 
 Events: `button-click`, `select-change`, `premium-click`.
+
+## OverflowMenu
+
+| Prop / event listener | Required | Type |
+| --- | --- | --- |
+| `menu` | Yes | `OverflowMenuView` |
+| `onItemClick` | No | `((id: string) => void) \| undefined` |
+
+Slots: none.
+
+Events: `item-click`.
 
 ## ActionRow
 
@@ -251,6 +283,7 @@ Events: none.
 | Prop / event listener | Required | Type |
 | --- | --- | --- |
 | `media` | Yes | `MediaView` |
+| `size` | No | `ThumbnailSize \| undefined` |
 
 Slots: none.
 

@@ -79,7 +79,7 @@ Optional host actions for author avatars and names, including reply authors. Eve
 
 Callback props kept separate from serializable models. Buttons/selects/premium actions report intent; application handlers own requests and persistence.
 
-<CodeBlock language="ts">{"type ComponentHandlers = {\n  onButtonClick?: ((id: string, context: ComponentInteractionContext) => void) | undefined;\n  onSelectChange?: ((id: string, values: string[], context: ComponentInteractionContext) => void) | undefined;\n  onPremiumClick?: ((skuId: string, context: ComponentInteractionContext) => void) | undefined;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"type ComponentHandlers = {\n  /** Receives button IDs and overflow menu action item IDs. */\n  onButtonClick?: ((id: string, context: ComponentInteractionContext) => void) | undefined;\n  onSelectChange?: ((id: string, values: string[], context: ComponentInteractionContext) => void) | undefined;\n  onPremiumClick?: ((skuId: string, context: ComponentInteractionContext) => void) | undefined;\n};"}</CodeBlock>
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |

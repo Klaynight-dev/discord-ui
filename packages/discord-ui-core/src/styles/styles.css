@@ -402,3 +402,42 @@ button.dui-component-button:disabled { cursor: not-allowed; opacity: .5; }
 /* Ephemeral visibility takes precedence when the host supplies both hints. */
 .dui-message[data-mentioned]:not([data-ephemeral]) { background: var(--discord-ui-mentioned-background); border-left: 2px solid var(--discord-ui-mentioned-border); padding-left: 14px; }
 .dui-message[data-mentioned]:not([data-ephemeral]):hover, .dui-message[data-mentioned]:not([data-ephemeral]):focus-within { background: var(--discord-ui-mentioned-hover); }
+
+/* Thumbnail sizes: responsive variants step down in narrow layouts. */
+.dui-thumbnail-medium, .dui-thumbnail-medium-responsive { width: 60px; flex-basis: 60px; }
+.dui-thumbnail-small { width: 40px; flex-basis: 40px; }
+@container (max-width: 480px) {
+  .dui-thumbnail-large-responsive { width: 60px; flex-basis: 60px; }
+  .dui-thumbnail-medium-responsive { width: 40px; flex-basis: 40px; }
+}
+
+/* Overflow menu: a square secondary button and its top-layer action list. */
+.dui-overflow-menu { display: inline-flex; }
+button.dui-overflow-menu-trigger { width: 32px; min-width: 32px; padding: 0; }
+.dui-overflow-menu-popover { position: fixed; inset: auto; margin: 0; z-index: 20; box-sizing: border-box; min-width: 120px; max-width: min(320px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 8px; border: 1px solid var(--discord-ui-container-outline); border-radius: 8px; background: var(--discord-ui-select-menu-background); color: var(--discord-ui-strong); font: inherit; font-size: 14px; font-weight: 500; line-height: 18px; box-shadow: 0 8px 16px #0003; }
+.dui-overflow-menu-group + .dui-overflow-menu-group { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--discord-ui-divider); }
+.dui-overflow-menu-label { padding: 8px; color: var(--discord-ui-select-muted); overflow-wrap: anywhere; }
+.arcscord-discord-ui .dui-overflow-menu-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; box-sizing: border-box; padding: 8px; border: 0; border-radius: 4px; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.arcscord-discord-ui .dui-overflow-menu-item-danger { color: var(--discord-ui-danger); }
+.arcscord-discord-ui .dui-overflow-menu-item:hover:not(:disabled), .arcscord-discord-ui .dui-overflow-menu-item:focus-visible { background: var(--discord-ui-secondary-hover); }
+.arcscord-discord-ui .dui-overflow-menu-item:focus-visible { outline: 2px solid var(--discord-ui-accent); outline-offset: -2px; }
+.arcscord-discord-ui .dui-overflow-menu-item:disabled { opacity: .5; cursor: not-allowed; }
+.dui-overflow-menu-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dui-overflow-menu-description { display: block; color: var(--discord-ui-select-muted); font-size: 12px; font-weight: 400; line-height: 16px; }
+.dui-overflow-menu-emoji { display: inline-flex; flex: 0 0 20px; align-items: center; justify-content: center; }
+.dui-overflow-menu-emoji .dui-emoji { width: 20px; height: 20px; }
+.dui-overflow-menu-external { flex: 0 0 20px; margin-left: 8px; color: var(--discord-ui-select-muted); }
+
+/* Collapsible: disclosure items sharing the container surface. */
+.dui-collapsible { box-sizing: border-box; width: 100%; max-width: min(100%, 560px); margin-top: 8px; padding: 8px 16px; border: 1px solid var(--discord-ui-container-outline); border-radius: 8px; background: var(--discord-ui-container-surface); }
+.dui-collapsible-item + .dui-collapsible-item { border-top: 1px solid var(--discord-ui-divider); }
+.arcscord-discord-ui .dui-collapsible-toggle { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 0; border: 0; border-radius: 4px; background: transparent; color: var(--discord-ui-strong); font: inherit; font-size: 14px; line-height: 20px; text-align: left; cursor: pointer; }
+.arcscord-discord-ui .dui-collapsible-toggle:focus-visible { outline: 2px solid var(--discord-ui-accent); outline-offset: 2px; }
+.dui-collapsible-heading { flex: 1; min-width: 0; }
+.dui-collapsible-label { display: block; overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.dui-collapsible-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; color: var(--discord-ui-select-muted); font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
+.dui-collapsible-chevron { flex: 0 0 24px; margin: -2px -3px -2px 0; }
+.dui-collapsible-toggle[aria-expanded="true"] > .dui-collapsible-chevron { transform: rotate(90deg); }
+.dui-collapsible-content { padding-bottom: 8px; }
+.dui-collapsible-content[hidden] { display: none; }
+.dui-collapsible-content > :first-child { margin-top: 0; }

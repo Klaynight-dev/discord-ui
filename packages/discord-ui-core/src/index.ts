@@ -4,7 +4,7 @@ export { defaultDisplayOptions, defaultMediaLabels } from "./display-options";
 export type { BaseDisplayOptions, UILabels, UnicodeEmojiOptions } from "./display-options";
 export type { MentionInteractionHandlers, MentionTarget, MessageInteractionHandlers, UserInteractionHandlers } from "./interactions";
 export type { ChannelCategoryView, ChannelListItemView, ChannelViewModel } from "./model/channel";
-export type { ActionRowView, ButtonView, ChannelSelectMenuView, ChannelSelectOptionView, ComponentHandlers, ComponentInteractionContext, ComponentsV2Body, ContainerChild, ContainerView, FileView, GalleryView, LinkButtonView, MentionableSelectMenuView, MessageButtonView, MessageComponent, PremiumButtonView, RoleSelectMenuView, RoleSelectOptionView, SectionView, SelectChannelType, SelectDefaultValue, SelectMenuView, SelectOptionView, SelectValues, SelectValuesByMessage, SeparatorView, StringSelectMenuView, StringSelectOptionView, TextDisplayView, ThumbnailView, UserSelectMenuView, UserSelectOptionView } from "./model/components";
+export type { ActionRowView, ButtonView, ChannelSelectMenuView, ChannelSelectOptionView, CollapsibleChild, CollapsibleItemView, CollapsibleView, ComponentHandlers, ComponentInteractionContext, ComponentsV2Body, ContainerChild, ContainerView, FileView, GalleryView, LinkButtonView, MentionableSelectMenuView, MenuActionItemView, MessageButtonView, MessageComponent, OverflowMenuGroupView, OverflowMenuView, PremiumButtonView, RoleSelectMenuView, RoleSelectOptionView, SectionView, SelectChannelType, SelectDefaultValue, SelectMenuView, SelectOptionView, SelectValues, SelectValuesByMessage, SeparatorView, StringSelectMenuView, StringSelectOptionView, TextDisplayView, ThumbnailSize, ThumbnailView, UserSelectMenuView, UserSelectOptionView } from "./model/components";
 export type { AudioView, EmbedView, EntityView, MarkdownMessageBody, MediaView, MessageEntities, MessageMediaView, StickerView, VideoView } from "./model/content";
 export type { ChannelEntityView, ChannelType, RoleView, UserView } from "./model/entities";
 export type { AuthorTag, AvatarFallback, InteractionReplyView, MessageAuthor, MessageContentView, MessageMetadata, MessageReplyView, MessageView, ReplyView, TextMessageBody } from "./model/message";
@@ -16,6 +16,7 @@ export type { DiscordTheme, ThemeInput, ThemeName, ThemeOverrides, ThemeStyle, T
 export { decodeWaveform, formatMediaTime, mediaProgressBackground } from "./utils/media";
 export { defaultMessageGroupWindowMinutes, groupMessages, messageDayKey, shouldGroupMessages } from "./utils/message-grouping";
 export type { GroupableMessage, MessageGroupingOptions } from "./utils/message-grouping";
+export { anchorPopover, nextMenuIndex } from "./utils/popover";
 export { defaultSelectValues, selectOptions, singleSelectMenu } from "./utils/select-menus";
 export type { ResolvedSelectOption } from "./utils/select-menus";
 export { formatDiscordTimestamp, parseTimestamp } from "./utils/timestamps";

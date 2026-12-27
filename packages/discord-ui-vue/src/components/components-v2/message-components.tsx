@@ -1,9 +1,11 @@
-import type { ComponentHandlers, ComponentInteractionContext, MessageButtonView, MessageComponent, SelectValues } from "@arcscord/discord-ui-core";
+import type { ComponentHandlers, ComponentInteractionContext, MessageButtonView, MessageComponent, OverflowMenuView, SelectValues } from "@arcscord/discord-ui-core";
 // Vue rendering adapted from the React adapter; see THIRD_PARTY_NOTICES.
 import type { VNodeChild } from "vue";
 import { defineRenderer } from "../../rendering";
 import { Emoji } from "../content/emoji";
 import { MediaGallery } from "../media/media-gallery";
+import { Collapsible, CollapsibleItem } from "./collapsible";
+import { OverflowMenu } from "./overflow-menu";
 import { ActionRow, Button, Container, File, LinkButton, Section, Separator, TextDisplay, Thumbnail } from "./primitives";
 import { SelectMenu } from "./select-menu";
 
@@ -31,7 +33,18 @@ export const MessageComponents = defineRenderer<MessageComponentsProps, MessageC
         ? { componentId }
         : { componentId, messageId };
     }
-    function button(view: MessageButtonView): VNodeChild {
+    function button(view: MessageButtonView | OverflowMenuView): VNodeChild {
+      if (view.kind === "overflow-menu") {
+        return (
+          <OverflowMenu
+            key={view.id}
+            menu={view}
+            onItemClick={onButtonClick
+              ? id => onButtonClick(id, context(id))
+              : undefined}
+          />
+        );
+      }
       if (view.kind === "premium-button") {
         return (
           <Button
@@ -89,7 +102,7 @@ export const MessageComponents = defineRenderer<MessageComponentsProps, MessageC
             key={component.id}
             v-slots={{
               accessory: () => component.accessory.kind === "thumbnail"
-                ? <Thumbnail media={component.accessory.media} />
+                ? <Thumbnail media={component.accessory.media} size={component.accessory.size} />
                 : button(component.accessory),
             }}
           >
@@ -114,6 +127,11 @@ export const MessageComponents = defineRenderer<MessageComponentsProps, MessageC
                 )
               : component.buttons.map(button)}
           </ActionRow>
+        );
+        case "collapsible": return (
+          <Collapsible key={component.id}>
+            {component.items.map(item => <CollapsibleItem key={item.id} label={item.label} description={item.description} expanded={item.expanded}>{item.components.map(render)}</CollapsibleItem>)}
+          </Collapsible>
         );
         case "file": return <File key={component.id} file={component} />;
         case "container": return <Container key={component.id} accentColor={component.accentColor} spoiler={component.spoiler}>{component.components.map(render)}</Container>;

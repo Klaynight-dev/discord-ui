@@ -499,6 +499,51 @@ async function buttons(runner: Runner): Promise<void> {
     await document.getByRole("button", { name: "◆ Upgrade", exact: true }).click();
   });
 }
+async function menusCollapsibles(runner: Runner): Promise<void> {
+  const events: NativeEvent[] = [];
+  await runner.checkpoint("initial", initial, [], async (document) => {
+    await expect(document.getByRole("button", { name: /^What to bring/u })).toHaveAttribute("aria-expanded", "true");
+    await expect(document.getByText("Boots, water and a warm layer.")).toBeVisible();
+    await expect(document.getByText("north gate")).toBeHidden();
+  });
+  await runner.checkpoint("menu-open", initial, [], async (document) => {
+    await document.getByRole("button", { name: "More options", exact: true }).press("ArrowDown");
+    const items = document.getByRole("menuitem");
+    await expect(items).toHaveCount(4);
+    await expect(items.nth(0)).toBeFocused();
+    await expect(items.nth(1)).toBeDisabled();
+    await items.nth(0).press("ArrowDown");
+    await expect(items.nth(2)).toBeFocused();
+    await expect(items.nth(2)).toHaveAttribute("href", "https://example.com/docs");
+    await items.nth(2).press("End");
+    await expect(items.nth(3)).toBeFocused();
+    await items.nth(3).press("Home");
+    await expect(items.nth(0)).toBeFocused();
+  });
+  await runner.checkpoint("menu-escape", initial, [], async (document) => {
+    await document.getByRole("menuitem").first().press("Escape");
+    await expect(document.getByRole("menu")).toHaveCount(0);
+    await expect(document.getByRole("button", { name: "More options", exact: true })).toBeFocused();
+  });
+  events.push({
+    name: "button-click",
+    args: [
+      "edit",
+      { messageId: "menus-collapsibles", componentId: "edit" },
+    ],
+  });
+  await runner.checkpoint("menu-action", { ...initial, waves: 1 }, [...events], async (document) => {
+    await document.getByRole("button", { name: "More options", exact: true }).click();
+    await document.getByRole("menuitem", { name: /^Edit/u }).click();
+    await expect(document.getByRole("menu")).toHaveCount(0);
+  });
+  await runner.checkpoint("sections-toggled", { ...initial, waves: 1 }, [...events], async (document) => {
+    await document.getByRole("button", { name: /^What to bring/u }).click();
+    await document.getByRole("button", { name: "Meeting point", exact: true }).press("Enter");
+    await expect(document.getByText("Boots, water and a warm layer.")).toBeHidden();
+    await expect(document.getByText("north gate")).toBeVisible();
+  });
+}
 async function selects(runner: Runner): Promise<void> {
   const events: NativeEvent[] = [];
   const values: Record<string, string[]> = { topics: [] };
@@ -796,6 +841,7 @@ const journeys = {
   spoilers,
   buttons,
   selects,
+  "menus-collapsibles": menusCollapsibles,
   "selection-ownership": ownership,
   reactions,
   "threads-commands": threadsCommands,

@@ -27,6 +27,7 @@
   --discord-ui-link: #60b6f7;
   --discord-ui-accent: #5865f2;
   --discord-ui-warning: #f0b232;
+  --discord-ui-danger: #f57976;
   --discord-ui-border: #343541;
   --discord-ui-surface: #242429;
   --discord-ui-embed-border: #34353c;
@@ -102,6 +103,7 @@
   --discord-ui-strong: #1f2329;
   --discord-ui-author-tag-background: #E2E2E4;
   --discord-ui-link: #0b88c3;
+  --discord-ui-danger: #c5303b;
   --discord-ui-surface: #FFF;
   --discord-ui-border: #d9dde3;
   --discord-ui-embed-border: #8690a04d;

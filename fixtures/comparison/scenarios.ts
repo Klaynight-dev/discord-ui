@@ -212,6 +212,83 @@ const channel = {
   entityType: "channel" as const,
 };
 export const scenarioMessages: Record<string, MessageView> = {
+  "menus-collapsibles": {
+    ...base,
+    id: "menus-collapsibles",
+    body: {
+      kind: "components-v2",
+      components: [
+        {
+          id: "menu-row",
+          kind: "action-row",
+          buttons: [
+            { id: "join", kind: "button", label: "Join route" },
+            {
+              id: "route-menu",
+              kind: "overflow-menu",
+              groups: [
+                {
+                  id: "manage",
+                  label: "Manage route",
+                  items: [
+                    { id: "edit", label: "Edit", description: "Change stops and timing" },
+                    { id: "archive", label: "Archive", disabled: true },
+                    {
+                      id: "docs",
+                      label: "Open docs",
+                      style: "link",
+                      url: "https://example.com/docs",
+                    },
+                  ],
+                },
+                {
+                  id: "danger",
+                  items: [
+                    { id: "delete", label: "Delete", style: "danger" },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        ...(["large-responsive", "medium", "small"] as const).map(size => ({
+          id: `section-${size}`,
+          kind: "section" as const,
+          components: [
+            { id: `text-${size}`, kind: "text-display" as const, content: `Thumbnail ${size}` },
+          ],
+          accessory: {
+            id: `thumbnail-${size}`,
+            kind: "thumbnail" as const,
+            size,
+            media: { id: `image-${size}`, url: "/generated/avatars/ines.svg", alt: `Preview ${size}` },
+          },
+        })),
+        {
+          id: "details",
+          kind: "collapsible",
+          items: [
+            {
+              id: "gear",
+              label: "What to bring",
+              description: "Three essentials for the trail",
+              expanded: true,
+              components: [
+                { id: "gear-text", kind: "text-display", content: "Boots, water and a warm layer." },
+              ],
+            },
+            {
+              id: "meeting",
+              label: "Meeting point",
+              components: [
+                { id: "meeting-text", kind: "text-display", content: "Meet at the **north gate**." },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  },
   "markdown": {
     ...base,
     id: "markdown",
@@ -679,6 +756,12 @@ export const scenarios = [
     title: "Select menus",
     description: "Five menu kinds with resolved entities.",
     checkpoints: ["Open each menu and select an option."],
+  },
+  {
+    id: "menus-collapsibles",
+    title: "Menus and collapsibles",
+    description: "Overflow menu, collapsible sections and thumbnail sizes.",
+    checkpoints: ["Open the menu, move with arrows and choose Edit.", "Toggle both sections."],
   },
   {
     id: "selection-ownership",

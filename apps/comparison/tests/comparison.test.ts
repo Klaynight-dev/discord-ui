@@ -3,11 +3,11 @@ import { appendMessage, classicExtras, classicMessage, createLocalState, default
 import { isConfigureMessage, isFrameMessage, protocol, snapshot } from "../src/previews/protocol";
 
 describe("comparison fixtures and transport", () => {
-  it("covers fourteen distinct scenario families across theme and width settings", () => {
-    expect(scenarios).toHaveLength(14);
-    expect(new Set(scenarios.map(scenario => scenario.id)).size).toBe(14);
-    expect(scenarios.length * 3 * 2).toBe(84);
-    expect(scenarios.length * 3 * 2 * 3).toBe(252);
+  it("covers fifteen distinct scenario families across theme and width settings", () => {
+    expect(scenarios).toHaveLength(15);
+    expect(new Set(scenarios.map(scenario => scenario.id)).size).toBe(15);
+    expect(scenarios.length * 3 * 2).toBe(90);
+    expect(scenarios.length * 3 * 2 * 3).toBe(270);
   });
 
   it("round-trips custom theme configuration and rejects invalid flags", () => {

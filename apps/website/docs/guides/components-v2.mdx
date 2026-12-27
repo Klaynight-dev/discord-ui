@@ -32,17 +32,35 @@ shown above; copy it into a `.tsx` file after [installation](../installation.md)
 | Node | Contents |
 | --- | --- |
 | `text-display` | Markdown `content` |
-| `section` | Text-display children and one required thumbnail/button accessory |
+| `section` | Text-display children and one required thumbnail, button or `overflow-menu` accessory |
 | `media-gallery` | Image `items` |
 | `separator` | Optional `divider` and `spacing` (`small` or `large`) |
-| `action-row` | Either a `buttons` array or one `select`, never both |
+| `action-row` | Either a `buttons` array, including `overflow-menu` entries, or one `select`, never both |
 | `file` | Name, URL and optional display size/spoiler |
+| `collapsible` | Independently toggled `items`, each with a label, optional description and nested components |
 | `container` | Supported non-container children, optional accent and spoiler |
 
 Containers cannot contain other containers in the public model. Sections contain
-text-display nodes; their accessory is a thumbnail or message button. Standalone
+text-display nodes; their accessory is a thumbnail, message button or overflow menu.
+Collapsibles accept neither containers nor other collapsibles. Standalone
 React primitives (`Container`, `Section`, `ActionRow`, etc.) accept React children
 for custom composition, but do not validate Discord send-payload limits.
+
+## Menus, collapsibles and thumbnail sizes
+
+An `overflow-menu` groups secondary actions behind a compact button. Choosing an
+action calls `onButtonClick(itemId, context)`; `link` actions navigate instead.
+
+<ReferenceExample id="overflow-menu" />
+
+A `collapsible` toggles locally, without a callback: `expanded` only sets each
+section's initial state.
+
+<ReferenceExample id="collapsible" />
+
+Thumbnails accept a `size`: `large-responsive` (default), `large`,
+`medium-responsive`, `medium` or `small`. Responsive sizes shrink in narrow
+messages.
 
 ## Keep body families separate
 

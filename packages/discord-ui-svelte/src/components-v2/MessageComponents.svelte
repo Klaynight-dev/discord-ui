@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import type { ComponentHandlers, ComponentInteractionContext, MessageButtonView, MessageComponent, SelectValues } from "@arcscord/discord-ui-core";
+  import type { ComponentHandlers, ComponentInteractionContext, MessageButtonView, MessageComponent, OverflowMenuView, SelectValues } from "@arcscord/discord-ui-core";
 
   export type MessageComponentsProps = ComponentHandlers & {
     components: readonly MessageComponent[];
@@ -14,9 +14,12 @@
   import MediaGallery from "../media/MediaGallery.svelte";
   import ActionRow from "./ActionRow.svelte";
   import Button from "./Button.svelte";
+  import Collapsible from "./Collapsible.svelte";
+  import CollapsibleItem from "./CollapsibleItem.svelte";
   import Container from "./Container.svelte";
   import File from "./File.svelte";
   import LinkButton from "./LinkButton.svelte";
+  import OverflowMenu from "./OverflowMenu.svelte";
   import Section from "./Section.svelte";
   import SelectMenu from "./SelectMenu.svelte";
   import Separator from "./Separator.svelte";
@@ -32,8 +35,10 @@
   }
 </script>
 
-{#snippet button(view: MessageButtonView)}
-  {#if view.kind === "premium-button"}
+{#snippet button(view: MessageButtonView | OverflowMenuView)}
+  {#if view.kind === "overflow-menu"}
+    <OverflowMenu menu={view} onItemClick={id => onButtonClick?.(id, context(id))} />
+  {:else if view.kind === "premium-button"}
     <Button label={`◆ ${view.label}`} ariaLabel={view.ariaLabel} variant="premium" disabled={view.disabled} onClick={() => onPremiumClick?.(view.skuId, context(view.id))} />
   {:else}
     {@const ariaLabel = view.ariaLabel?.trim() || (!view.label.trim()
@@ -54,7 +59,7 @@
   {:else if component.kind === "section"}
     <Section>
       {#snippet accessory()}
-        {#if component.accessory.kind === "thumbnail"}<Thumbnail media={component.accessory.media} />{:else}{@render button(component.accessory)}{/if}
+        {#if component.accessory.kind === "thumbnail"}<Thumbnail media={component.accessory.media} size={component.accessory.size} />{:else}{@render button(component.accessory)}{/if}
       {/snippet}
       {#each component.components as text (text.id)}<TextDisplay content={text.content} {referenceTime} />{/each}
     </Section>
@@ -73,6 +78,14 @@
         {#each component.buttons as item (item.id)}{@render button(item)}{/each}
       {/if}
     </ActionRow>
+  {:else if component.kind === "collapsible"}
+    <Collapsible>
+      {#each component.items as item (item.id)}
+        <CollapsibleItem label={item.label} description={item.description} expanded={item.expanded}>
+          {#each item.components as child (child.id)}{@render render(child)}{/each}
+        </CollapsibleItem>
+      {/each}
+    </Collapsible>
   {:else if component.kind === "file"}
     <File file={component} />
   {:else if component.kind === "container"}

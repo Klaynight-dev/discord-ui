@@ -1,4 +1,4 @@
-import type { FileView, MediaView } from "@arcscord/discord-ui-core";
+import type { FileView, MediaView, ThumbnailSize } from "@arcscord/discord-ui-core";
 // Vue rendering adapted from the React adapter; see THIRD_PARTY_NOTICES.
 import type { CSSProperties, VNodeChild } from "vue";
 import { linkUrl } from "@arcscord/discord-ui-core";
@@ -71,14 +71,15 @@ export const TextDisplay = defineRenderer<TextDisplayProps, TextDisplayPropsInpu
 export type TextDisplayEmits = Record<string, never>;
 type ThumbnailPropsInput = {
   media: MediaView;
+  size?: ThumbnailSize | undefined;
 };
 export type ThumbnailProps = ThumbnailPropsInput;
 export type ThumbnailSlots = Record<string, never>;
-export const Thumbnail = defineRenderer<ThumbnailProps, ThumbnailPropsInput, ThumbnailSlots>("Thumbnail", ["media"], [], (input, _display) => {
+export const Thumbnail = defineRenderer<ThumbnailProps, ThumbnailPropsInput, ThumbnailSlots>("Thumbnail", ["media", "size"], [], (input, _display) => {
   return () => {
-    const { media } = input(true);
+    const { media, size = "large-responsive" } = input(true);
 
-    return <div class="dui-thumbnail"><Media media={media} /></div>;
+    return <div class={`dui-thumbnail dui-thumbnail-${size}`}><Media media={media} /></div>;
   };
 });
 export type ThumbnailEmits = Record<string, never>;

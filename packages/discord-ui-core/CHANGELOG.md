@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add display models for Discord's December 2026 message components: `OverflowMenuView`,
+  `CollapsibleView` and thumbnail `size`.
+- Convert overflow menus, collapsibles and thumbnail sizes from the Discord API.
+- Add menu helpers (`anchorPopover`, `nextMenuIndex`), `labels.overflowMenu` and the
+  `danger` theme token.
+
+### Changed
+
+- Widen `ActionRowView.buttons` and `SectionView.accessory` with `OverflowMenuView`,
+  and `ContainerChild` with `CollapsibleView`. Exhaustive checks need a new branch.
+- Default thumbnails now shrink to 60px in narrow messages, matching Discord's new
+  default. Use `size: "large"` to keep 85px everywhere.
+- Update `discord-api-types` to the `0.38.64` baseline.
+
 ## 0.4.0
 
 ### Added
