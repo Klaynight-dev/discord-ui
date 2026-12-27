@@ -51,7 +51,13 @@ function convertField(field: APIComponentInLabel, options: DiscordMessageConvers
         id: field.custom_id,
         kind: "file-upload",
         required: field.required ?? true,
-        ...defined({ maxValues: field.max_values }),
+        ...defined({
+          minValues: field.min_values,
+          maxValues: field.max_values,
+          accept: field.file_types?.map(type => type.startsWith(".")
+            ? type
+            : `${type}/*`),
+        }),
       };
     case ComponentType.StringSelect:
     case ComponentType.UserSelect:
@@ -78,15 +84,21 @@ export function fromDiscordModal(modal: APIModalInteractionResponseCallbackData,
           { id, kind: "text-display", content: component.content },
         ];
       }
-      if (component.type !== ComponentType.Label)
+      // Action rows holding a text input are deprecated, but Discord still accepts them.
+      const source = component.type === ComponentType.Label
+        ? { child: component.component, label: component.label, description: component.description }
+        : component.type === ComponentType.ActionRow && component.components[0]
+          ? { child: component.components[0], label: component.components[0].label ?? "", description: undefined }
+          : undefined;
+      if (!source)
         return [];
-      const field = convertField(component.component, options);
+      const field = convertField(source.child, options);
       const label: LabelView | undefined = field && {
         id,
         kind: "label",
-        label: component.label,
+        label: source.label,
         component: field,
-        ...defined({ description: component.description }),
+        ...defined({ description: source.description }),
       };
       return label
         ? [label]

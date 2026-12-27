@@ -46,9 +46,11 @@ export type UILabels = Partial<typeof defaultMediaLabels> & {
   ephemeralNotice: string;
   dismissMessage: string;
   downloadFile: string;
-  cancel: string;
-  submit: string;
-  closeModal: string;
+  cancel?: string;
+  submit?: string;
+  closeModal?: string;
+  requiredField?: string;
+  invalidSelection?: string;
   reactions: string;
   thread: string;
   openThread: string;
@@ -137,6 +139,8 @@ export const defaultDisplayOptions: BaseDisplayOptions = {
     cancel: "Cancel",
     submit: "Submit",
     closeModal: "Close",
+    requiredField: "This field is required",
+    invalidSelection: "Check the number of selected items",
     reactions: "Reactions",
     thread: "Thread",
     openThread: "Open thread",

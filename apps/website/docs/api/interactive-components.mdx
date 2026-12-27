@@ -121,9 +121,9 @@ Related types: [ComponentHandlers](/docs/api/callbacks#componenthandlers), [Mess
 
 <CodeBlock language="ts">{"import { Modal } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; checkbox group and select minimums are not enforced. It does not trap focus or add a backdrop: the host owns the dialog.
+Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; required fields and selection limits block submission with an inline message. It does not trap focus or add a backdrop: the host owns the dialog.
 
-[Usage guide](/docs/guides/interactions) · [Props type](#modalprops)
+[Usage guide](/docs/guides/components-v2) · [Props type](#modalprops)
 
 <CodeBlock language="ts">{"export function Modal(props: ModalProps): import(\"react\").JSX.Element;"}</CodeBlock>
 
@@ -134,7 +134,7 @@ Optional props without a listed default remain absent; the behavior note describ
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `onSubmit` | No | `((values: ModalValues, modalId: string) => void) \| undefined` | — | Called with the field values and modal ID when the form passes native validation. |
-| `onClose` | No | `((modalId: string) => void) \| undefined` | — | Close intent with no arguments; host hides the panel. |
+| `onClose` | No | `((modalId: string) => void) \| undefined` | — | Close intent; the host hides the surface. Modal passes its ID, panels pass nothing. |
 | `modal` | Yes | `ModalView` | — | Resolved modal view; another ID remounts the form. |
 | `referenceTime` | No | `string \| undefined` | — | Stable ISO reference for relative timestamps. Renderer-specific fallback is explained above. |
 
@@ -146,9 +146,9 @@ Related types: [ModalHandlers](/docs/api/models#modalhandlers), [ModalView](/doc
 
 <CodeBlock language="ts">{"import type { ModalProps } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; checkbox group and select minimums are not enforced. It does not trap focus or add a backdrop: the host owns the dialog.
+Renders a modal view as a form. onSubmit returns values keyed by field ID after native validation; required fields and selection limits block submission with an inline message. It does not trap focus or add a backdrop: the host owns the dialog.
 
-[Usage guide](/docs/guides/interactions) · [Component](#modal)
+[Usage guide](/docs/guides/components-v2) · [Component](#modal)
 
 <CodeBlock language="ts">{"export type ModalProps = ModalHandlers & { modal: ModalView; referenceTime?: string | undefined };"}</CodeBlock>
 

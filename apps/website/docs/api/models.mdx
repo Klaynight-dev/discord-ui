@@ -2214,7 +2214,7 @@ Related types: [ThreadMessageView](/docs/api/models#threadmessageview).
 
 <CodeBlock language="ts">{"import type { CheckboxGroupView } from \"@arcscord/discord-ui\";"}</CodeBlock>
 
-Multiple choice; minimum and maximum are not enforced by the renderer.
+Multiple choice; minimum and maximum block submission.
 
 <CodeBlock language="ts">{"type CheckboxGroupView = {\n  id: string;\n  kind: \"checkbox-group\";\n  options: readonly ChoiceOptionView[];\n  minValues?: number;\n  maxValues?: number;\n  required?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
 
@@ -2284,13 +2284,14 @@ An option of a radio or checkbox group.
 
 Native file input; no upload happens, only names are returned.
 
-<CodeBlock language="ts">{"type FileUploadView = {\n  id: string;\n  kind: \"file-upload\";\n  accept?: readonly string[];\n  maxValues?: number;\n  required?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
+<CodeBlock language="ts">{"type FileUploadView = {\n  id: string;\n  kind: \"file-upload\";\n  accept?: readonly string[];\n  minValues?: number;\n  maxValues?: number;\n  required?: boolean;\n  disabled?: boolean;\n};"}</CodeBlock>
 
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"file-upload"` | — | Discriminator selecting this model variant. |
 | `accept` | No | `readonly string[]` | — | File types passed to the native file input. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
 | `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
 | `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
 | `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
@@ -2361,6 +2362,7 @@ Any field a label can hold.
 | `id` | Yes | `string` | — | Stable string identity within this model's scope. |
 | `kind` | Yes | `"file-upload"` | — | Discriminator selecting this model variant. |
 | `accept` | No | `readonly string[]` | — | File types passed to the native file input. |
+| `minValues` | No | `number` | — | Minimum user-removal limit, bounded to 0–effective maximum; does not invent missing selections. |
 | `maxValues` | No | `number` | — | Effective selection maximum, bounded to 1–25; default is 1. |
 | `required` | No | `boolean` | — | Whether an argument must contain a nonblank value before local invocation. |
 | `disabled` | No | `boolean` | — | Prevents the rendered control from accepting activation or changes. |
@@ -2488,7 +2490,7 @@ Host callbacks of a modal.
 | Field | Required | Type | Default / fallback | Meaning |
 | --- | --- | --- | --- | --- |
 | `onSubmit` | No | `((values: ModalValues, modalId: string) => void) \| undefined` | — | Called with the field values and modal ID when the form passes native validation. |
-| `onClose` | No | `((modalId: string) => void) \| undefined` | — | Close intent with no arguments; host hides the panel. |
+| `onClose` | No | `((modalId: string) => void) \| undefined` | — | Close intent; the host hides the surface. Modal passes its ID, panels pass nothing. |
 
 ### Valid example
 

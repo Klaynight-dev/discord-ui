@@ -18,8 +18,8 @@ just the tree.
 
 `fromDiscordModal` (from `@arcscord/discord-ui-core/discord-api`) turns a modal
 payload into the view rendered by `Modal`, whose `onSubmit` returns the values
-keyed by custom ID. Native `required` and length limits apply; checkbox group and
-select minimums are not enforced, and color pickers are not displayed.
+keyed by custom ID. Empty required fields and selections outside their limits block
+submission; disabled fields submit no value. Color pickers are not displayed.
 
 ## API reference
 

@@ -189,7 +189,7 @@ export const modelNotes: Record<string, string> = {
   TextInputView: "Short or paragraph text field of a modal.",
   ChoiceOptionView: "An option of a radio or checkbox group.",
   RadioGroupView: "Single choice.",
-  CheckboxGroupView: "Multiple choice; minimum and maximum are not enforced by the renderer.",
+  CheckboxGroupView: "Multiple choice; minimum and maximum block submission.",
   CheckboxView: "Single yes or no box.",
   FileUploadView: "Native file input; no upload happens, only names are returned.",
   ModalSelectView: "A select menu used as a modal field.",

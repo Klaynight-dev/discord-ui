@@ -772,8 +772,9 @@ width: min(100%, 560px);
 	font-weight: 600;
 }
 
-.dui-modal-required {
-	color: #f38688;
+.dui-modal-required,
+.dui-modal-error {
+	color: var(--discord-ui-danger);
 }
 
 .dui-modal-input {

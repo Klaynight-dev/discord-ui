@@ -17,7 +17,8 @@ export type { DiscordTheme, ThemeInput, ThemeName, ThemeOverrides, ThemeStyle, T
 export { decodeWaveform, formatMediaTime, mediaProgressBackground } from "./utils/media";
 export { defaultMessageGroupWindowMinutes, groupMessages, messageDayKey, shouldGroupMessages } from "./utils/message-grouping";
 export type { GroupableMessage, MessageGroupingOptions } from "./utils/message-grouping";
-export { collectModalValues } from "./utils/modal";
+export { collectModalValues, invalidModalFields, modalSelectMenu } from "./utils/modal";
+export type { ModalFieldError } from "./utils/modal";
 export { anchorPopover, nextMenuIndex } from "./utils/popover";
 export { defaultSelectValues, selectOptions, singleSelectMenu } from "./utils/select-menus";
 export type { ResolvedSelectOption } from "./utils/select-menus";
