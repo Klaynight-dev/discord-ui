@@ -13,6 +13,8 @@ describe("splitAutoModMatch", () => {
       { text: "a.b", matched: true },
       { text: " axb", matched: false },
     ]);
-    expect(splitAutoModMatch("hello", undefined)).toEqual([{ text: "hello", matched: false }]);
+    expect(splitAutoModMatch("hello", undefined)).toEqual([
+      { text: "hello", matched: false },
+    ]);
   });
 });

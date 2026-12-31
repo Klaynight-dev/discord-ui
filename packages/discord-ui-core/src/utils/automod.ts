@@ -1,7 +1,15 @@
 /** Splits a flagged message so renderers can highlight what triggered the rule, ignoring case. */
-export function splitAutoModMatch(content: string, matched: string | undefined): { text: string; matched: boolean }[] {
-  if (!matched)
-    return content ? [{ text: content, matched: false }] : [];
+export function splitAutoModMatch(content: string, matched: string | undefined): {
+  text: string;
+  matched: boolean;
+}[] {
+  if (!matched) {
+    return content
+      ? [
+          { text: content, matched: false },
+        ]
+      : [];
+  }
   const escaped = matched.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
   return content
     .split(new RegExp(`(${escaped})`, "giu"))
