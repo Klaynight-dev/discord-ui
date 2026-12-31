@@ -46,13 +46,10 @@ export const componentNotes: Record<string, string> = {
 export const propertyNotes: Record<string, string> = {
   alert: "AutoMod alert snapshot; every label in it is supplied and translated by the host.",
   onActionClick: "Called with the alert ID and the action ID when an action button is activated.",
-  badge: "Label of the verified system badge, such as OFFICIAL; omitted hides it.",
   summary: "Inline Markdown shown after the AutoMod author name.",
   member: "Author of the flagged message.",
   matched: "Part of content to highlight, matched without case and taken literally.",
   details: "Short facts under the flagged message: keyword, rule, timeout.",
-  actions: "Action links under the alert, in array order.",
-  label: "Visible text supplied by the host.",
   file: "Resolved file display metadata; HTTP(S) links are separate from the image media policy.",
   users: "User mention lookup map keyed by string ID.",
   channels: "Channel mention lookup map keyed by string ID.",
